@@ -81,6 +81,28 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
 .product .offer-note{color:#536322;font-weight:800;background:#F1EFDF;border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.35}
 .discount{white-space:pre-line}
 @media(max-width:630px){.product .offer-note{padding:7px 8px;font-size:12px}}
+
+/* Pix no pedido: escolha do sinal ou pagamento integral, com valores dinâmicos. */
+.pix-payment[hidden],#pixReceiptHint[hidden]{display:none}
+.pix-payment{margin:5px 0 16px;padding:16px;border:1px solid #e1d4ad;border-radius:16px;background:#f8f4e7;animation:soft-in .25s ease-out;min-width:0}
+.pix-payment h3{margin:0 0 4px;font-size:17px;color:var(--darkolive)}
+.pix-payment p{margin:6px 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.pix-options{margin:13px 0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+.pix-options legend{font-size:13px;font-weight:800;margin-bottom:7px}
+.pix-option{display:flex;align-items:center;gap:10px;padding:11px 12px;min-width:0;border:1px solid #e4d8c4;border-radius:11px;background:#fff;cursor:pointer}
+.pix-option:has(input:checked){border-color:var(--darkolive);background:#f4f2e7;box-shadow:0 0 0 1px var(--darkolive)}
+.pix-option input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--darkolive)}
+.pix-option span{font-size:13px;line-height:1.3;flex:1}
+.pix-option strong{font-size:16px;color:var(--darkolive);white-space:nowrap}
+.pix-copy-box{display:grid;gap:5px;margin-top:11px;padding:12px;background:#fff;border:1px solid #e4d8c4;border-radius:11px}
+.pix-copy-box .pix-label{font-size:12px;font-weight:800;color:var(--muted)}
+.pix-copy-box .pix-amount{font-size:24px;line-height:1.2;color:var(--darkolive);font-weight:800}
+.pix-copy-box .pix-email{font-size:15px;font-weight:700;overflow-wrap:anywhere;user-select:all}
+.pix-copy-box .btn{min-height:36px;font-size:13px;padding:7px 12px;justify-content:center;margin-top:3px}
+#pixCopyStatus{min-height:0;margin:8px 0 0;color:var(--darkolive);font-weight:700;font-size:12px}
+#pixCopyStatus:empty{display:none}
+#pixReceiptHint{font-size:12px;line-height:1.35;color:var(--darkolive);margin:5px 0 0}
+@media(max-width:630px){.pix-payment{padding:12px}.pix-option{padding:10px 8px;gap:7px}.pix-option strong{font-size:15px}.pix-copy-box .pix-email{font-size:14px}}
 </style>
 </head>
 <body>
@@ -157,11 +179,33 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
         <label class="field">Tema desejado<input id="theme" name="theme" placeholder="Ex.: floral, futebol, personagens..." maxlength="200"></label>
         <label class="field">Informações adicionais<textarea id="notes" name="notes" placeholder="Turma, escola, detalhes por produto, dúvidas..." maxlength="800"></textarea></label>
         <label class="field">Forma de pagamento<select id="payment" name="payment"><option value="A combinar">A combinar</option><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></label>
+        <section id="pixPayment" class="pix-payment" aria-labelledby="pixPaymentTitle" hidden>
+          <h3 id="pixPaymentTitle">Pagamento via Pix</h3>
+          <p>Escolha como prefere pagar seu pedido.</p>
+          <fieldset class="pix-options">
+            <legend>Valor do pagamento</legend>
+            <label class="pix-option"><input type="radio" name="pixMode" id="pixDepositRadio" value="sinal" checked><span>Sinal de 50%</span><strong id="pixDepositAmount">R$ 0,00</strong></label>
+            <label class="pix-option"><input type="radio" name="pixMode" id="pixFullRadio" value="integral"><span>Pagamento integral</span><strong id="pixFullAmount">R$ 0,00</strong></label>
+          </fieldset>
+          <div class="pix-copy-box">
+            <span class="pix-label">Valor selecionado (sem frete)</span>
+            <output id="pixSelectedAmount" class="pix-amount" aria-live="polite">R$ 0,00</output>
+            <button type="button" id="copyPixValue" class="btn btn-outline">Copiar valor do Pix</button>
+          </div>
+          <div class="pix-copy-box">
+            <span class="pix-label">Chave Pix · E-mail</span>
+            <span id="pixOrderKey" class="pix-email">ianalima1902@gmail.com</span>
+            <button type="button" id="copyPixOrder" class="btn btn-primary" data-copy-pix>Copiar chave Pix</button>
+          </div>
+          <p id="pixCopyStatus" role="status" aria-live="polite"></p>
+          <p>Antes de pagar, confirme o pedido, o prazo e o frete pelo WhatsApp e confira o destinatário no seu banco.</p>
+          <p>Após fazer o Pix, envie o comprovante na mesma conversa do seu pedido pelo WhatsApp.</p>
+        </section>
         <label class="field">Entrega<select id="delivery" name="delivery"><option value="A combinar">A combinar</option><option>Correios (consultar frete)</option><option>Motoboy (consultar taxa)</option><option>Retirada na loja</option></select></label>
       </form>
     </div>
   </div>
-  <div class="cart-bottom"><div class="total-line"><span>Subtotal dos produtos</span><strong id="cartTotal">R$ 0,00</strong></div><div class="total-line"><span>Sinal de 50%</span><span id="deposit">R$ 0,00</span></div><small>Frete não incluso. Valores e disponibilidade serão confirmados pelo WhatsApp.</small><button type="button" id="continueShopping" class="btn btn-outline" hidden><span aria-hidden="true">←</span> Adicionar mais produtos</button><button id="checkout" class="btn btn-olive">Enviar pedido pelo WhatsApp</button></div>
+  <div class="cart-bottom"><div class="total-line"><span>Subtotal dos produtos</span><strong id="cartTotal">R$ 0,00</strong></div><div class="total-line"><span>Sinal de 50%</span><span id="deposit">R$ 0,00</span></div><small>Frete não incluso. Valores e disponibilidade serão confirmados pelo WhatsApp.</small><button type="button" id="continueShopping" class="btn btn-outline" hidden><span aria-hidden="true">←</span> Adicionar mais produtos</button><button id="checkout" class="btn btn-olive">Enviar pedido pelo WhatsApp</button><small id="pixReceiptHint" hidden>O WhatsApp abrirá com seu pedido. Anexe o comprovante na conversa pelo clipe de anexos e envie.</small></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -243,10 +287,22 @@ function openProduct(id){activeProduct=productBy(id);if(!activeProduct)return;ac
 function renderVariant(){const p=activeProduct,v=activeVariant;byId('optionList').innerHTML=p.variants.map(o=>'<button type="button" class="opt '+(o===v?'selected':'')+'" data-variant="'+o.id+'" aria-pressed="'+(o===v)+'"><span><strong>'+esc(o.name)+'</strong><small>'+esc(o.short||'')+'</small></span><span class="o-price">'+money(o.price)+'</span></button>').join('');byId('variantInfo').innerHTML='<ul>'+v.details.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(p.extra?'<p>'+esc(p.extra)+'</p>':'');byId('productQuantity').innerHTML=stepper('product',quantity);const proposed=looseCount()+(v.discountPrice?quantity:0);const proposedNotebooks=notebookCount()+(p.id==='cadernos'?quantity:0);const price=unitPrice(v,proposed,proposedNotebooks);byId('detailPrice').innerHTML=(price<v.price?'<small>'+(p.id==='cadernos'?'5% de desconto aplicado':'Desconto aplicado')+' · '+money(price)+' por unidade</small>':'')+money(price*quantity)}
 function addProduct(){const k=key(activeProduct.id,activeVariant.id);cart[k]=Math.min(99,(cart[k]||0)+quantity);persist();renderCart();popCartCount();closeDialog('productDialog');toast('Produto adicionado ao pedido!');showDialog('cartDialog')}
 function addMascot(){if(!mascot)mascot=1;persist();renderCart();popCartCount();showDialog('cartDialog')}
-function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+p.media[0].src+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;const messages=discountMessages();byId('discountInfo').hidden=!messages.length;byId('discountInfo').textContent=messages.join('\n');byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n}
-function buildMessage(){const rec=records(),lines=rec.map(({q,p,v})=>'• '+q+'× '+p.name+' — '+v.name+' | '+money(unitPrice(v)*q));if(mascot)lines.push('• '+mascot+'× Mascotinho personalizado | '+money(mascot*STORE.mascotPrice));const discounts=discountMessages();let s='Olá, Iana Michele Ateliê! 🌸\nGostaria de fazer um pedido pelo catálogo.\n\n'+lines.join('\n')+(discounts.length?'\n\nDescontos já incluídos nos valores acima:\n'+discounts.join('\n'):'')+'\n\nSubtotal: '+money(total())+'\nSinal de 50% (sem frete): '+money(Math.round(total()/2));const fields=[['Nome(s)',byId('childName').value],['Tema',byId('theme').value],['Informações',byId('notes').value],['Pagamento',byId('payment').value],['Entrega',byId('delivery').value]];s+='\n\n'+fields.filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n');return s+'\n\nPor favor, confirme a disponibilidade, o prazo e o valor final com frete, se necessário. Obrigada!'}
+function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+p.media[0].src+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;const messages=discountMessages();byId('discountInfo').hidden=!messages.length;byId('discountInfo').textContent=messages.join('\n');byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n;renderPix()}
+function pixIsTotal(){return byId('pixFullRadio').checked===true}
+function selectedPixAmount(){return pixIsTotal()?total():Math.round(total()/2)}
+function renderPix(){const show=cartCount()>0&&byId('payment').value==='Pix';byId('pixPayment').hidden=!show;byId('pixReceiptHint').hidden=!show;byId('checkout').textContent=show?'Enviar pedido e comprovante pelo WhatsApp':'Enviar pedido pelo WhatsApp';byId('pixDepositAmount').textContent=money(Math.round(total()/2));byId('pixFullAmount').textContent=money(total());byId('pixSelectedAmount').textContent=money(selectedPixAmount());byId('pixOrderKey').textContent=STORE.pix;byId('pixCopyStatus').textContent=''}
+function buildMessage(){const rec=records(),lines=rec.map(({q,p,v})=>'• '+q+'× '+p.name+' — '+v.name+' | '+money(unitPrice(v)*q));if(mascot)lines.push('• '+mascot+'× Mascotinho personalizado | '+money(mascot*STORE.mascotPrice));const discounts=discountMessages();let s='Olá, Iana Michele Ateliê! 🌸\nGostaria de fazer um pedido pelo catálogo.\n\n'+lines.join('\n')+(discounts.length?'\n\nDescontos já incluídos nos valores acima:\n'+discounts.join('\n'):'')+'\n\nSubtotal: '+money(total())+'\nSinal de 50% (sem frete): '+money(Math.round(total()/2));const fields=[['Nome(s)',byId('childName').value],['Tema',byId('theme').value],['Informações',byId('notes').value],['Pagamento',byId('payment').value],['Entrega',byId('delivery').value]];s+='\n\n'+fields.filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n');if(byId('payment').value==='Pix'){s+='\n\nModalidade Pix: '+(pixIsTotal()?'Pagamento integral':'Sinal de 50%')+'\nValor selecionado (sem frete): '+money(selectedPixAmount())+'\nComprovante: vou anexar nesta conversa após realizar o Pix.'}return s+'\n\nPor favor, confirme a disponibilidade, o prazo e o valor final com frete, se necessário. Obrigada!'}
 function checkout(){if(!cartCount())return;window.open('https://wa.me/'+STORE.whatsapp+'?text='+encodeURIComponent(buildMessage()),'_blank','noopener,noreferrer')}
-async function copyPix(){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(STORE.pix)}else{const t=document.createElement('textarea');t.value=STORE.pix;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy')}toast('Chave Pix copiada!')}catch{const sel=window.getSelection(),range=document.createRange();range.selectNodeContents(byId('pixDisplay'));sel.removeAllRanges();sel.addRange(range);toast('Copie a chave Pix selecionada.')}} 
+async function copyText(value,sourceId,success,insideOrder){
+  let copied=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);copied=true}}catch{}
+  if(!copied){let t;try{t=document.createElement('textarea');t.value=value;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';t.style.top='0';(insideOrder&&byId('cartDialog').open?byId('cartDialog'):document.body).append(t);t.select();t.setSelectionRange(0,t.value.length);copied=document.execCommand('copy')}catch{}finally{if(t)t.remove()}}
+  if(!copied){try{const sel=window.getSelection(),range=document.createRange();range.selectNodeContents(byId(sourceId));sel.removeAllRanges();sel.addRange(range)}catch{}}
+  const msg=copied?success:'Não foi possível copiar automaticamente. Copie o texto ou valor exibido.';
+  if(insideOrder)byId('pixCopyStatus').textContent=msg;else toast(msg);
+}
+async function copyPix(el){const inside=el?.id==='copyPixOrder';await copyText(STORE.pix,inside?'pixOrderKey':'pixDisplay','Chave Pix copiada!',inside)}
+async function copyPixValue(){const value=(selectedPixAmount()/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});await copyText(value,'pixSelectedAmount','Valor do Pix copiado!',true)}
 document.addEventListener('click',e=>{const el=e.target.closest('button,[data-zoom]');if(!el)return;const d=el.dataset;
 if(d.category){category=d.category;renderFilters();renderProducts()}
 else if(d.product)openProduct(d.product);
@@ -257,7 +313,8 @@ else if(d.mediaIndex!==undefined){mediaIndex=Number(d.mediaIndex);renderGallery(
 else if(d.zoom!==undefined){const m=activeProduct.media[mediaIndex];byId('zoomImage').src=m.src;byId('zoomImage').alt=m.alt||activeProduct.name;showDialog('zoomDialog')}
 else if(d.step){const delta=Number(d.delta);if(d.step==='product'){quantity=Math.max(1,Math.min(99,quantity+delta));renderVariant()}else if(d.step==='mascot'){mascot=Math.max(0,Math.min(99,mascot+delta));persist();renderCart()}else{cart[d.step]=Math.max(1,Math.min(99,(cart[d.step]||1)+delta));persist();renderCart()}}
 else if(d.remove){delete cart[d.remove];persist();renderCart()}
-else if(d.copyPix!==undefined)copyPix();
+else if(d.copyPix!==undefined)copyPix(el);
+else if(el.id==='copyPixValue')copyPixValue();
 else if(el.id==='addProduct')addProduct();
 else if(el.id==='addMascot')addMascot();
 else if(el.id==='continueProducts'||el.id==='continueShopping'){closeDialog('cartDialog');byId('produtos').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
@@ -266,6 +323,9 @@ else if(el.id==='checkout')checkout();
 });
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
 byId('search').addEventListener('input',renderProducts);
+byId('payment').addEventListener('change',renderPix);
+byId('pixDepositRadio').addEventListener('change',renderPix);
+byId('pixFullRadio').addEventListener('change',renderPix);
 byId('orderForm').addEventListener('submit',e=>{e.preventDefault();checkout()});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
 renderFilters();renderProducts();renderCart();
@@ -461,6 +521,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --></html>
+
 
 
 
