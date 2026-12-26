@@ -71,6 +71,12 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
 @media(max-width:940px){.mascot-panel{padding:30px;gap:22px}.mascot-comparison{gap:7px;grid-template-columns:1fr 28px 1fr}.mascot-comparison .arrow{width:28px;height:28px;font-size:18px}}
 @media(max-width:630px){.mascot-feature{margin-bottom:30px;scroll-margin-top:78px}.mascot-panel{grid-template-columns:1fr;gap:22px;padding:23px 18px;border-radius:20px}.mascot-copy h2{font-size:33px}.mascot-copy p{font-size:14px}.mascot-comparison{width:100%;max-width:340px;justify-self:center;grid-row:1}.mascot-comparison figcaption{font-size:12px}.mascot-preview{border-width:3px;border-radius:12px}.mascot-cta{width:100%}.mascot-copy .mascot-disclaimer{font-size:12px}.mascot-comparison .mascot-after{transform:none}.cart-addon{gap:8px}.cart-addon .mascot-mini{width:40px}}
 
+/* Continuação da compra sem perder os itens escolhidos. */
+#continueShopping{border-color:#dfc7bc;color:var(--darkrose);background:#fffaf6;padding:9px 14px;min-height:42px}
+#continueShopping:hover{background:#FCE7E8;border-color:#F17A88}
+#continueShopping[hidden]{display:none}
+#continueShopping + #checkout{margin-top:7px}
+@media(max-width:630px){#continueShopping{min-height:40px;padding:8px 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -151,7 +157,7 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
       </form>
     </div>
   </div>
-  <div class="cart-bottom"><div class="total-line"><span>Subtotal dos produtos</span><strong id="cartTotal">R$ 0,00</strong></div><div class="total-line"><span>Sinal de 50%</span><span id="deposit">R$ 0,00</span></div><small>Frete não incluso. Valores e disponibilidade serão confirmados pelo WhatsApp.</small><button id="checkout" class="btn btn-olive">Enviar pedido pelo WhatsApp</button></div>
+  <div class="cart-bottom"><div class="total-line"><span>Subtotal dos produtos</span><strong id="cartTotal">R$ 0,00</strong></div><div class="total-line"><span>Sinal de 50%</span><span id="deposit">R$ 0,00</span></div><small>Frete não incluso. Valores e disponibilidade serão confirmados pelo WhatsApp.</small><button type="button" id="continueShopping" class="btn btn-outline" hidden><span aria-hidden="true">←</span> Adicionar mais produtos</button><button id="checkout" class="btn btn-olive">Enviar pedido pelo WhatsApp</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -220,7 +226,7 @@ function openProduct(id){activeProduct=productBy(id);if(!activeProduct)return;ac
 function renderVariant(){const p=activeProduct,v=activeVariant;byId('optionList').innerHTML=p.variants.map(o=>'<button type="button" class="opt '+(o===v?'selected':'')+'" data-variant="'+o.id+'" aria-pressed="'+(o===v)+'"><span><strong>'+esc(o.name)+'</strong><small>'+esc(o.short||'')+'</small></span><span class="o-price">'+money(o.price)+'</span></button>').join('');byId('variantInfo').innerHTML='<ul>'+v.details.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(p.extra?'<p>'+esc(p.extra)+'</p>':'');byId('productQuantity').innerHTML=stepper('product',quantity);const proposed=looseCount()+(v.discountPrice?quantity:0);const price=unitPrice(v,proposed);byId('detailPrice').innerHTML=(price<v.price?'<small>Desconto aplicado · '+money(price)+' por unidade</small>':'')+money(price*quantity)}
 function addProduct(){const k=key(activeProduct.id,activeVariant.id);cart[k]=Math.min(99,(cart[k]||0)+quantity);persist();renderCart();popCartCount();closeDialog('productDialog');toast('Produto adicionado ao pedido!');showDialog('cartDialog')}
 function addMascot(){if(!mascot)mascot=1;persist();renderCart();popCartCount();showDialog('cartDialog')}
-function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+p.media[0].src+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;byId('discountInfo').hidden=loose<2;byId('discountInfo').textContent=loose>=2?'Desconto de '+money(loose*300)+' aplicado nas tabuadas!':'';byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n}
+function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+p.media[0].src+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;byId('discountInfo').hidden=loose<2;byId('discountInfo').textContent=loose>=2?'Desconto de '+money(loose*300)+' aplicado nas tabuadas!':'';byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n}
 function buildMessage(){const rec=records(),lines=rec.map(({q,p,v})=>'• '+q+'× '+p.name+' — '+v.name+' | '+money(unitPrice(v)*q));if(mascot)lines.push('• '+mascot+'× Mascotinho personalizado | '+money(mascot*STORE.mascotPrice));let s='Olá, Iana Michele Ateliê! 🌸\nGostaria de fazer um pedido pelo catálogo.\n\n'+lines.join('\n')+'\n\nSubtotal: '+money(total())+'\nSinal de 50% (sem frete): '+money(Math.round(total()/2));const fields=[['Nome(s)',byId('childName').value],['Tema',byId('theme').value],['Informações',byId('notes').value],['Pagamento',byId('payment').value],['Entrega',byId('delivery').value]];s+='\n\n'+fields.filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n');return s+'\n\nPor favor, confirme a disponibilidade, o prazo e o valor final com frete, se necessário. Obrigada!'}
 function checkout(){if(!cartCount())return;window.open('https://wa.me/'+STORE.whatsapp+'?text='+encodeURIComponent(buildMessage()),'_blank','noopener,noreferrer')}
 async function copyPix(){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(STORE.pix)}else{const t=document.createElement('textarea');t.value=STORE.pix;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy')}toast('Chave Pix copiada!')}catch{const sel=window.getSelection(),range=document.createRange();range.selectNodeContents(byId('pixDisplay'));sel.removeAllRanges();sel.addRange(range);toast('Copie a chave Pix selecionada.')}} 
@@ -237,7 +243,7 @@ else if(d.remove){delete cart[d.remove];persist();renderCart()}
 else if(d.copyPix!==undefined)copyPix();
 else if(el.id==='addProduct')addProduct();
 else if(el.id==='addMascot')addMascot();
-else if(el.id==='continueProducts'){closeDialog('cartDialog');byId('produtos').scrollIntoView({behavior:'smooth',block:'start'})}
+else if(el.id==='continueProducts'||el.id==='continueShopping'){closeDialog('cartDialog');byId('produtos').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 else if(el.id==='cartOpen'){renderCart();showDialog('cartDialog')}
 else if(el.id==='checkout')checkout();
 });
@@ -438,4 +444,5 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --></html>
+
 
