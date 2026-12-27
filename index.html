@@ -113,6 +113,61 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
 #subjectDetails{margin:10px 0 0;animation:soft-in .2s ease-out}
 #subjectDetails .field{margin-bottom:0}
 #notebookSubjects{min-height:76px}
+
+/* Vitrine de volta às aulas — visual leve e modelos individuais de caderno. */
+:root{--paper:#FFFBF8;--line:#eee5df;--darkrose:#A33E58;--muted:#74655d}
+body{background:linear-gradient(180deg,#fffaf7 0%,#fffdfb 42%,#fffaf7 100%)}
+.wrap{max-width:1280px}
+.header{background:#fffdfcf5;border-bottom:1px solid #eee5df;box-shadow:0 3px 18px #54352c05}
+.header-inner{height:76px}
+.header-actions .btn-primary{background:linear-gradient(140deg,#b84d68,#a33e58)}
+.hero{padding-block:26px 20px}
+.hero-inner{min-height:300px;gap:32px;padding:33px 40px;grid-template-columns:1.08fr .92fr;background:linear-gradient(115deg,#fff4f4 0%,#ffefe4 58%,#f4efda 100%);border:1px solid #f2ddd9;border-radius:24px}
+.hero-inner:before,.hero-inner:after{opacity:.36}
+.hero h1{font-size:clamp(35px,3.9vw,54px);line-height:1.08;max-width:590px;margin-bottom:14px}
+.hero .lede{font-size:16px;line-height:1.5;max-width:460px}
+.hero .eyebrow{margin-bottom:8px}
+.hero-images{min-height:0;max-width:495px;justify-self:end;width:100%;gap:10px}
+.hero-images .main-photo{aspect-ratio:1.14;transform:none;border-radius:16px}
+.hero-images .small-photos{gap:10px;transform:none}
+.hero-images .small-photos figure{aspect-ratio:1.4;border-radius:13px}
+.hero-images figure{border:4px solid #fff;box-shadow:0 5px 16px #73503a15}
+.perks{gap:18px;padding:12px 8px 19px;border-bottom:1px solid var(--line)}
+.perk .picon{background:#fae9e8}
+#produtos{padding-top:29px}
+.section-title{align-items:center;gap:20px;margin-bottom:18px}
+.section-title h2{font-size:36px}
+.search{min-width:310px;background:#fff;border:1px solid #e9ded6;border-radius:12px;padding:11px 14px;box-shadow:0 2px 8px #54352c04}
+.filters{margin-bottom:19px;gap:8px}
+.chip{min-height:39px;background:white;border-color:#e9e1d9}
+.chip.active{background:#FBE5E8;color:#93344f;border-color:#edc3cc}
+.catalog-offers{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:0 0 18px;background:linear-gradient(110deg,#fff0f2,#fff8ed 63%,#f7f4e5);border:1px solid #f0dfda;border-radius:14px;}
+.catalog-offers .offer-item{display:flex;align-items:center;gap:8px;color:#7c4a45;font-size:13px;line-height:1.35}
+.catalog-offers .offer-tag{font-weight:800;color:#953c54;background:#fff9f8;border:1px solid #ecc4cd;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.catalog-offers .offer-item:last-child .offer-tag{color:#6e632c;background:#fffcf1;border-color:#e9dfb9}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{border-radius:16px;border:1px solid #ece3dc;background:#fff;box-shadow:0 4px 18px #79503a08}
+.product-media{aspect-ratio:1.14;border-radius:0;background:#f5ede7;overflow:hidden}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.product .product-body{padding:15px 16px 16px;gap:8px}
+.product h3{font-size:18px;line-height:1.3;font-weight:800;color:#3f302a;margin:0}
+.product p{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.product .product-subtitle{color:var(--muted);min-height:38px}
+.product .price{font-size:27px;color:var(--darkrose);margin-top:auto;padding-top:4px;letter-spacing:-.025em}
+.product .price small{font-size:11px;margin-bottom:1px;color:var(--muted);font-weight:700}
+.product .card-action{border-radius:10px;background:linear-gradient(140deg,#bb536b,#a33e58);min-height:42px;padding:9px 9px;margin-top:5px;gap:5px;font-size:14px;font-weight:800}
+.product .card-action:hover{background:#92364f}
+.product .photo-count{left:auto;right:8px;bottom:8px;max-width:calc(100% - 16px);background:#fffefaeb;color:#634d45;font-size:10px;padding:4px 8px;line-height:1.2;border-radius:7px}
+.product .product-media:focus-visible{outline-offset:-4px}
+.product .card-footnote{color:#6e632c;font-size:12px;font-weight:700;line-height:1.35}
+.detail-copy .model-photo-note{background:#fbf1e8;border-radius:9px;font-size:12px;color:var(--muted);padding:8px 10px;margin-top:7px}
+#optionList[hidden],#choiceTitle[hidden]{display:none}
+.info-card{border-radius:16px;box-shadow:0 4px 14px #54352c05}
+.mascot-panel{border-radius:23px;background:linear-gradient(110deg,#ffeeef,#fff3e5 70%,#f4eed5)}
+@media(hover:hover) and (pointer:fine){.product:hover .product-media img{transform:scale(1.035)}}
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero-inner{padding:26px;gap:21px}.hero h1{font-size:42px}.search{min-width:240px}}
+@media(max-width:690px){.header-inner{height:66px}.hero{padding-block:14px 16px}.hero-inner{min-height:auto;grid-template-columns:1fr;padding:22px 19px 17px;gap:18px;border-radius:18px}.hero h1{font-size:36px;margin-bottom:10px}.hero .lede{font-size:14px;margin-bottom:15px}.hero-images{max-width:none;grid-template-columns:1fr 1fr 1fr;gap:7px;justify-self:stretch;align-items:center}.hero-images .main-photo,.hero-images .small-photos figure{aspect-ratio:1.15;border-radius:9px;border-width:3px}.hero-images .small-photos{display:contents}.hero .btn{min-height:40px;padding:8px 11px;font-size:13px}.perks{gap:8px;padding:7px 0 13px}.perk strong{font-size:11px}.perk small{font-size:10px}.section-title{display:block;margin-bottom:13px}.section-title h2{font-size:30px}.search{margin-top:13px;min-width:0;padding:9px 12px}.catalog-offers{gap:9px;padding:10px 11px;margin-bottom:14px;flex-direction:column;align-items:flex-start}.catalog-offers .offer-item{font-size:12px}.catalog-offers .offer-tag{padding:3px 6px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filters{gap:5px;margin-bottom:13px}.chip{min-height:33px;padding:6px 10px;font-size:12px}.product{border-radius:13px}.product-media{aspect-ratio:1.05}.product .product-body{padding:10px 11px 11px;gap:6px}.product h3{font-size:15px;line-height:1.3}.product p{font-size:12px}.product .product-subtitle{min-height:35px}.product .price{font-size:22px}.product .card-action{font-size:12px;padding:8px 5px;min-height:40px}.product .photo-count{right:5px;bottom:5px;font-size:9px;padding:3px 5px}.product .card-footnote{font-size:11px}#produtos{padding-top:18px}}
+@media(max-width:355px){.product h3{font-size:14px}.product .product-body{padding:9px}.product .card-action{font-size:11px}.hero h1{font-size:32px}}
 </style>
 </head>
 <body>
@@ -124,7 +179,7 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
 </div></header>
 <main id="inicio">
 <section class="hero wrap"><div class="hero-inner">
-  <div><p class="eyebrow">Coleção volta às aulas</p><h1>Um toque de <em>carinho</em> em cada detalhe.</h1><p class="lede">Papelaria personalizada para deixar a rotina escolar ainda mais especial. Escolha seu tema e monte o seu kit!</p><div class="hero-links"><a class="btn btn-primary" href="#produtos">Ver produtos <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#personalizacao">Como personalizar</a></div></div>
+  <div><p class="eyebrow">Coleção volta às aulas</p><h1>Volta às aulas, <em>do seu jeitinho.</em></h1><p class="lede">Escolha o tema, personalize cada detalhe e monte seu kit escolar com carinho.</p><div class="hero-links"><a class="btn btn-primary" href="#produtos">Ver produtos <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#personalizacao">Como personalizar</a></div></div>
   <div class="hero-images" aria-label="Exemplos de papelaria personalizada"><figure class="main-photo"><img src="assets/caderno-capa.webp" alt="Caderno personalizado com nome e ilustração"></figure><div class="small-photos"><figure><img src="assets/etiquetas-detalhe.webp" alt="Etiquetas escolares personalizadas"></figure><figure><img src="assets/kit-chaveiros.webp" alt="Chaveiros escolares personalizados"></figure></div></div>
 </div></section>
 <div class="wrap"><div class="perks">
@@ -133,7 +188,8 @@ dialog[open]::backdrop{animation:fade-in .22s ease-out}
   <div class="perk"><span class="picon" aria-hidden="true">✉</span><span><strong>Pedido fácil</strong><small>Finalize pelo WhatsApp</small></span></div>
 </div></div>
 <section class="section wrap" id="produtos">
-  <div class="section-title"><div><h2>Encontre seus favoritos</h2><p>Escolha os produtos e personalize no seu tema.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label></div>
+  <div class="section-title"><div><h2>Produtos da coleção</h2><p>Tema e nome inclusos em todos os produtos.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label></div>
+  <div class="catalog-offers" aria-label="Ofertas da coleção"><div class="offer-item"><span class="offer-tag">5% OFF</span><span>Na compra de 3 ou mais cadernos</span></div><div class="offer-item"><span class="offer-tag">R$ 7,00 / un.</span><span>A partir de 2 tabuadas avulsas</span></div></div>
   <div class="filters" id="filters" aria-label="Categorias"></div><div class="products" id="products"></div>
 </section>
 
@@ -254,7 +310,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const productBy=id=>PRODUCTS.find(p=>p.id===id);
 const variantBy=(p,id)=>p?.variants.find(v=>v.id===id);
 const key=(id,v)=>id+':'+v;
-let cart={},mascot=0,category='Todos',activeProduct=null,activeVariant=null,mediaIndex=0,quantity=1,toastTimer;
+let cart={},mascot=0,category='Todos',activeProduct=null,activeVariant=null,fixedModel=false,mediaIndex=0,quantity=1,toastTimer;
 try{let saved=JSON.parse(localStorage.getItem('iana-catalogo-v1')||'{}');for(const [k,q] of Object.entries(saved.cart||{})){const [id,v]=k.split(':');if(variantBy(productBy(id),v)&&Number.isInteger(q)&&q>0)cart[k]=Math.min(q,99)}if(Number.isInteger(saved.mascot))mascot=Math.max(0,Math.min(saved.mascot,99))}catch{}
 function persist(){try{localStorage.setItem('iana-catalogo-v1',JSON.stringify({cart,mascot}))}catch{}}
 function records(){return Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const [id,vid]=k.split(':');const p=productBy(id),v=variantBy(p,vid);return {k,q,p,v}}).filter(r=>r.p&&r.v)}
@@ -277,8 +333,37 @@ function total(){return records().reduce((n,r)=>n+unitPrice(r.v)*r.q,0)+mascot*S
 function cartCount(){return records().reduce((n,r)=>n+r.q,0)}
 function toast(msg){const t=byId('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function renderFilters(){const cats=['Todos',...new Set(PRODUCTS.map(p=>p.category))];byId('filters').innerHTML=cats.map(c=>'<button class="chip '+(category===c?'active':'')+'" aria-pressed="'+(category===c)+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('')}
-function renderProducts(){const search=norm(byId('search').value.trim());const visible=PRODUCTS.filter(p=>(category==='Todos'||p.category===category)&&norm([p.name,p.category,p.description,...p.variants.map(v=>v.name)].join(' ')).includes(search));byId('products').innerHTML=visible.length?visible.map(p=>'<article class="product"><button class="product-media" data-product="'+p.id+'" aria-label="Ver detalhes de '+esc(p.name)+'"><img loading="lazy" src="'+p.media[0].src+'" alt="'+esc(p.media[0].alt||p.name)+'">'+(p.media.length>1?'<span class="photo-count">'+p.media.length+' mídias</span>':'')+'</button><div class="product-body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="price">'+(p.display?'<small>'+p.display+'</small>':'')+money(p.price)+'</div>'+(p.id==='tabuada'?'<p>2+ unidades: R$ 7,00 cada</p>':p.id==='cadernos'?'<p class="offer-note">3+ cadernos: 5% de desconto</p>':'')+'<button class="btn btn-primary" data-product="'+p.id+'">Ver opções</button></div></article>').join(''):'<div class="empty">Nenhum produto encontrado. Escolha outra categoria ou tente um novo termo.</div>';animateProducts()}
+// O catálogo exibe os quatro cadernos individualmente, mas conserva as famílias de etiquetas e tabuadas.
+const NOTEBOOK_CARD_META={
+ 'brochura-p': {title:'Caderno Brochurão — Pautado',description:'96 folhas pautadas · Capa personalizada'},
+ 'brochura-c': {title:'Caderno Brochurão — Caligrafia',description:'96 folhas de caligrafia · Capa personalizada'},
+ 'desenho': {title:'Caderno de Desenho',description:'96 folhas lisas · Capa personalizada'},
+ 'brochurinha': {title:'Caderno Brochurinha ¼',description:'96 folhas pautadas · Capa personalizada'}
+};
+function mediaFor(p,v){return v?.media?.length?v.media:p.media}
+function cardList(){
+ const ordered=[...PRODUCTS].sort((a,b)=>Number(b.id==='cadernos')-Number(a.id==='cadernos'));
+ return ordered.flatMap(p=>p.id==='cadernos'
+   ?p.variants.map(v=>({p,v,title:NOTEBOOK_CARD_META[v.id]?.title||v.name,description:NOTEBOOK_CARD_META[v.id]?.description||v.short,price:v.price,display:'',media:mediaFor(p,v)}))
+   :[{p,v:null,title:p.name,description:p.description,price:p.price,display:p.display||'',media:p.media}]);
+}
+function categories(){return ['Todos',...new Set(cardList().map(c=>c.p.category))]}
+function renderFilters(){byId('filters').innerHTML=categories().map(c=>'<button class="chip '+(category===c?'active':'')+'" aria-pressed="'+(category===c)+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('')}
+function renderProducts(){
+ const search=norm(byId('search').value.trim());
+ const visible=cardList().filter(c=>(category==='Todos'||c.p.category===category)&&norm([c.title,c.description,c.p.name,c.p.category,...(c.v?[c.v.name,c.v.short||'']:c.p.variants.map(v=>v.name))].join(' ')).includes(search));
+ byId('products').innerHTML=visible.length?visible.map(c=>{
+  const {p,v,title,description,price,display,media}=c;
+  const attrs=' data-product="'+esc(p.id)+'"'+(v?' data-model="'+esc(v.id)+'"':'');
+  const photo=media.find(m=>m.type==='image')||media[0];
+  const src=photo.type==='video'?photo.poster:photo.src;
+  const image=src?'<img loading="lazy" src="'+esc(src)+'" alt="'+esc(photo.alt||title)+'">':'<span>Ver mídia do produto</span>';
+  const label=v&&!v.media?.length?'Foto de exemplo':(media.length>1?media.length+' mídias':'');
+  const note=p.id==='tabuada'?'<p class="card-footnote">4 operações ou kit completo</p>':'';
+  return '<article class="product"><button type="button" class="product-media"'+attrs+' aria-label="Ver detalhes de '+esc(title)+'">'+image+(label?'<span class="photo-count">'+esc(label)+'</span>':'')+'</button><div class="product-body"><h3>'+esc(title)+'</h3><p class="product-subtitle">'+esc(description)+'</p><div class="price">'+(display?'<small>'+esc(display)+'</small>':'')+money(price)+'</div>'+note+'<button type="button" class="btn btn-primary card-action"'+attrs+'>'+((v||p.variants.length===1)?'Ver detalhes':'Ver opções')+'</button></div></article>';
+ }).join(''):'<div class="empty">Nenhum produto encontrado. Escolha outra categoria ou tente um novo termo.</div>';
+ animateProducts();
+}
 let productObserver=null;
 function animateProducts(){
  if(productObserver)productObserver.disconnect();
@@ -299,13 +384,24 @@ function popCartCount(){
 function showDialog(id){const d=byId(id);if(!d.open)d.showModal()}
 function closeDialog(id){const d=byId(id);if(d.open)d.close()}
 function mediaHtml(m){return m.type==='video'?'<video controls playsinline preload="metadata" '+(m.poster?'poster="'+esc(m.poster)+'"':'')+' src="'+esc(m.src)+'" aria-label="'+esc(m.alt||'Vídeo do produto')+'"></video>':'<img src="'+esc(m.src)+'" alt="'+esc(m.alt||activeProduct.name)+'" data-zoom tabindex="0" role="button" aria-label="Ampliar foto">'}
-function renderGallery(){const media=activeProduct.media;byId('galleryMain').innerHTML=mediaHtml(media[mediaIndex])+(media.length>1?'<button class="gallery-control prev" data-media-step="-1" aria-label="Foto anterior">‹</button><button class="gallery-control next" data-media-step="1" aria-label="Próxima foto">›</button>':'');byId('thumbs').innerHTML=media.length>1?media.map((m,i)=>'<button class="thumb '+(i===mediaIndex?'selected':'')+'" data-media-index="'+i+'" aria-label="'+(m.type==='video'?'Vídeo':'Foto')+' '+(i+1)+'" aria-pressed="'+(i===mediaIndex)+'">'+(m.type==='video'?(m.poster?'<img src="'+esc(m.poster)+'" alt="">':'▶'):'<img src="'+esc(m.src)+'" alt="">')+'</button>').join(''):''}
+function activeMedia(){return mediaFor(activeProduct,fixedModel?activeVariant:null)}
+function renderGallery(){const media=activeMedia();byId('galleryMain').innerHTML=mediaHtml(media[mediaIndex])+(media.length>1?'<button class="gallery-control prev" data-media-step="-1" aria-label="Foto anterior">‹</button><button class="gallery-control next" data-media-step="1" aria-label="Próxima foto">›</button>':'');byId('thumbs').innerHTML=media.length>1?media.map((m,i)=>'<button class="thumb '+(i===mediaIndex?'selected':'')+'" data-media-index="'+i+'" aria-label="'+(m.type==='video'?'Vídeo':'Foto')+' '+(i+1)+'" aria-pressed="'+(i===mediaIndex)+'">'+(m.type==='video'?(m.poster?'<img src="'+esc(m.poster)+'" alt="">':'▶'):'<img src="'+esc(m.src)+'" alt="">')+'</button>').join(''):''}
 function stepper(name,q,min=1){return '<div class="stepper"><button type="button" data-step="'+name+'" data-delta="-1" aria-label="Diminuir quantidade" '+(q<=min?'disabled':'')+'>−</button><output>'+q+'</output><button type="button" data-step="'+name+'" data-delta="1" aria-label="Aumentar quantidade" '+(q>=99?'disabled':'')+'>+</button></div>'}
-function openProduct(id){activeProduct=productBy(id);if(!activeProduct)return;activeVariant=activeProduct.variants[0];quantity=1;mediaIndex=0;byId('productTitle').textContent=activeProduct.name;byId('productDetail').innerHTML='<div><div class="gallery-main" id="galleryMain"></div><div class="thumbs" id="thumbs"></div></div><div class="detail-copy"><p>'+esc(activeProduct.description)+'</p><div class="choice-title">Escolha a opção</div><div id="optionList" class="option-list"></div><div class="variant-info" id="variantInfo"></div><div class="qty-row"><strong>Quantidade</strong><div id="productQuantity"></div></div><div id="detailPrice" class="price"></div><button class="btn btn-primary" id="addProduct">Adicionar ao pedido</button><p style="font-size:12px;margin-top:9px">Personalização inclusa. Mascotinho opcional no pedido.</p></div>';renderGallery();renderVariant();showDialog('productDialog')}
-function renderVariant(){const p=activeProduct,v=activeVariant;byId('optionList').innerHTML=p.variants.map(o=>'<button type="button" class="opt '+(o===v?'selected':'')+'" data-variant="'+o.id+'" aria-pressed="'+(o===v)+'"><span><strong>'+esc(o.name)+'</strong><small>'+esc(o.short||'')+'</small></span><span class="o-price">'+money(o.price)+'</span></button>').join('');byId('variantInfo').innerHTML='<ul>'+v.details.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(p.extra?'<p>'+esc(p.extra)+'</p>':'');byId('productQuantity').innerHTML=stepper('product',quantity);const proposed=looseCount()+(v.discountPrice?quantity:0);const proposedNotebooks=notebookCount()+(p.id==='cadernos'?quantity:0);const price=unitPrice(v,proposed,proposedNotebooks);byId('detailPrice').innerHTML=(price<v.price?'<small>'+(p.id==='cadernos'?'5% de desconto aplicado':'Desconto aplicado')+' · '+money(price)+' por unidade</small>':'')+money(price*quantity)}
+function openProduct(id,model){
+ activeProduct=productBy(id);if(!activeProduct)return;
+ const requested=model?variantBy(activeProduct,model):null;
+ fixedModel=Boolean(requested);
+ activeVariant=requested||activeProduct.variants[0];quantity=1;mediaIndex=0;
+ byId('productTitle').textContent=fixedModel?(NOTEBOOK_CARD_META[activeVariant.id]?.title||activeVariant.name):activeProduct.name;
+ const description=fixedModel?(NOTEBOOK_CARD_META[activeVariant.id]?.description||activeVariant.short||activeProduct.description):activeProduct.description;
+ const photoNote=fixedModel&&!activeVariant.media?.length?'<p class="model-photo-note">Fotos ilustrativas de personalização e acabamento. Escolha o modelo descrito abaixo.</p>':'';
+ byId('productDetail').innerHTML='<div><div class="gallery-main" id="galleryMain"></div><div class="thumbs" id="thumbs"></div>'+photoNote+'</div><div class="detail-copy"><p>'+esc(description)+'</p><div class="choice-title" id="choiceTitle"'+(fixedModel?' hidden':'')+'>Escolha a opção</div><div id="optionList" class="option-list"'+(fixedModel?' hidden':'')+'></div><div class="variant-info" id="variantInfo"></div><div class="qty-row"><strong>Quantidade</strong><div id="productQuantity"></div></div><div id="detailPrice" class="price"></div><button class="btn btn-primary" id="addProduct">Adicionar ao pedido</button><p style="font-size:12px;margin-top:9px">Personalização inclusa. Mascotinho opcional no pedido.</p></div>';
+ renderGallery();renderVariant();showDialog('productDialog')
+}
+function renderVariant(){const p=activeProduct,v=activeVariant;byId('optionList').innerHTML=(fixedModel?[v]:p.variants).map(o=>'<button type="button" class="opt '+(o===v?'selected':'')+'" data-variant="'+o.id+'" aria-pressed="'+(o===v)+'"><span><strong>'+esc(o.name)+'</strong><small>'+esc(o.short||'')+'</small></span><span class="o-price">'+money(o.price)+'</span></button>').join('');byId('variantInfo').innerHTML='<ul>'+v.details.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(p.extra?'<p>'+esc(p.extra)+'</p>':'');byId('productQuantity').innerHTML=stepper('product',quantity);const proposed=looseCount()+(v.discountPrice?quantity:0);const proposedNotebooks=notebookCount()+(p.id==='cadernos'?quantity:0);const price=unitPrice(v,proposed,proposedNotebooks);byId('detailPrice').innerHTML=(price<v.price?'<small>'+(p.id==='cadernos'?'5% de desconto aplicado':'Desconto aplicado')+' · '+money(price)+' por unidade</small>':'')+money(price*quantity)}
 function addProduct(){const k=key(activeProduct.id,activeVariant.id);cart[k]=Math.min(99,(cart[k]||0)+quantity);persist();renderCart();popCartCount();closeDialog('productDialog');toast('Produto adicionado ao pedido!');showDialog('cartDialog')}
 function addMascot(){if(!mascot)mascot=1;persist();renderCart();popCartCount();showDialog('cartDialog')}
-function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+p.media[0].src+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;const messages=discountMessages();byId('discountInfo').hidden=!messages.length;byId('discountInfo').textContent=messages.join('\n');byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n;renderPix();renderSubjects()}
+function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+esc(mediaFor(p,v).find(m=>m.type==='image')?.src||mediaFor(p,v)[0]?.poster||'')+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;const messages=discountMessages();byId('discountInfo').hidden=!messages.length;byId('discountInfo').textContent=messages.join('\n');byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n;renderPix();renderSubjects()}
 function renderSubjects(){const show=notebookCount()>0;byId('subjectPanel').hidden=!show;byId('subjectDetails').hidden=!(show&&byId('includeSubjects').checked)}
 function pixIsTotal(){return byId('pixFullRadio').checked===true}
 function selectedPixAmount(){return pixIsTotal()?total():Math.round(total()/2)}
@@ -324,12 +420,12 @@ async function copyPix(el){const inside=el?.id==='copyPixOrder';await copyText(S
 async function copyPixValue(){const value=(selectedPixAmount()/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});await copyText(value,'pixSelectedAmount','Valor do Pix copiado!',true)}
 document.addEventListener('click',e=>{const el=e.target.closest('button,[data-zoom]');if(!el)return;const d=el.dataset;
 if(d.category){category=d.category;renderFilters();renderProducts()}
-else if(d.product)openProduct(d.product);
+else if(d.product)openProduct(d.product,d.model);
 else if(d.close)closeDialog(d.close);
 else if(d.variant){activeVariant=variantBy(activeProduct,d.variant);renderVariant()}
-else if(d.mediaStep){mediaIndex=(mediaIndex+Number(d.mediaStep)+activeProduct.media.length)%activeProduct.media.length;renderGallery()}
+else if(d.mediaStep){mediaIndex=(mediaIndex+Number(d.mediaStep)+activeMedia().length)%activeMedia().length;renderGallery()}
 else if(d.mediaIndex!==undefined){mediaIndex=Number(d.mediaIndex);renderGallery()}
-else if(d.zoom!==undefined){const m=activeProduct.media[mediaIndex];byId('zoomImage').src=m.src;byId('zoomImage').alt=m.alt||activeProduct.name;showDialog('zoomDialog')}
+else if(d.zoom!==undefined){const m=activeMedia()[mediaIndex];byId('zoomImage').src=m.src;byId('zoomImage').alt=m.alt||activeProduct.name;showDialog('zoomDialog')}
 else if(d.step){const delta=Number(d.delta);if(d.step==='product'){quantity=Math.max(1,Math.min(99,quantity+delta));renderVariant()}else if(d.step==='mascot'){mascot=Math.max(0,Math.min(99,mascot+delta));persist();renderCart()}else{cart[d.step]=Math.max(1,Math.min(99,(cart[d.step]||1)+delta));persist();renderCart()}}
 else if(d.remove){delete cart[d.remove];persist();renderCart()}
 else if(d.copyPix!==undefined)copyPix(el);
