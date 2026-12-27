@@ -168,6 +168,44 @@ body{background:linear-gradient(180deg,#fffaf7 0%,#fffdfb 42%,#fffaf7 100%)}
 @media(max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero-inner{padding:26px;gap:21px}.hero h1{font-size:42px}.search{min-width:240px}}
 @media(max-width:690px){.header-inner{height:66px}.hero{padding-block:14px 16px}.hero-inner{min-height:auto;grid-template-columns:1fr;padding:22px 19px 17px;gap:18px;border-radius:18px}.hero h1{font-size:36px;margin-bottom:10px}.hero .lede{font-size:14px;margin-bottom:15px}.hero-images{max-width:none;grid-template-columns:1fr 1fr 1fr;gap:7px;justify-self:stretch;align-items:center}.hero-images .main-photo,.hero-images .small-photos figure{aspect-ratio:1.15;border-radius:9px;border-width:3px}.hero-images .small-photos{display:contents}.hero .btn{min-height:40px;padding:8px 11px;font-size:13px}.perks{gap:8px;padding:7px 0 13px}.perk strong{font-size:11px}.perk small{font-size:10px}.section-title{display:block;margin-bottom:13px}.section-title h2{font-size:30px}.search{margin-top:13px;min-width:0;padding:9px 12px}.catalog-offers{gap:9px;padding:10px 11px;margin-bottom:14px;flex-direction:column;align-items:flex-start}.catalog-offers .offer-item{font-size:12px}.catalog-offers .offer-tag{padding:3px 6px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filters{gap:5px;margin-bottom:13px}.chip{min-height:33px;padding:6px 10px;font-size:12px}.product{border-radius:13px}.product-media{aspect-ratio:1.05}.product .product-body{padding:10px 11px 11px;gap:6px}.product h3{font-size:15px;line-height:1.3}.product p{font-size:12px}.product .product-subtitle{min-height:35px}.product .price{font-size:22px}.product .card-action{font-size:12px;padding:8px 5px;min-height:40px}.product .photo-count{right:5px;bottom:5px;font-size:9px;padding:3px 5px}.product .card-footnote{font-size:11px}#produtos{padding-top:18px}}
 @media(max-width:355px){.product h3{font-size:14px}.product .product-body{padding:9px}.product .card-action{font-size:11px}.hero h1{font-size:32px}}
+
+.products{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product.notebook-showcase{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:20px 28px;padding:22px;align-items:start;border-radius:20px;background:linear-gradient(145deg,#fff 32%,#fffaf8 100%)}
+.product.notebook-showcase:hover{transform:none}
+.notebook-heading{grid-column:1/-1}
+.product .notebook-heading h3{font-size:25px;line-height:1.2;color:#45312e;margin-bottom:4px}
+.notebook-visual,.notebook-models{min-width:0}
+.notebook-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notebook-photos figure{margin:0;min-width:0}
+.notebook-photos button{display:block;width:100%;padding:0;border:0;border-radius:12px;background:#f9eee7;overflow:hidden;aspect-ratio:1}
+.notebook-photos img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.notebook-photos button:hover img{transform:scale(1.035)}
+.notebook-photos figcaption{padding-top:6px;text-align:center;font-size:12px;color:var(--muted);font-weight:700}
+.product p.notebook-photo-note{font-size:12px;line-height:1.45;margin-top:10px}
+.notebook-details{display:inline-flex;background:none;border:0;padding:10px 0 3px;color:var(--darkrose);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.notebook-models{display:grid;gap:10px}
+.notebook-model{min-width:0;border:1px solid #eddfd9;background:#fff;border-radius:13px;padding:12px 14px}
+.notebook-model-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.notebook-model h4{margin:0;font-size:16px;line-height:1.25;color:#452f2c;font-weight:800}
+.notebook-model-price{font-size:21px;font-weight:900;color:var(--darkrose);white-space:nowrap;letter-spacing:-.03em}
+.product p.notebook-model-description{font-size:12px;margin:3px 0 9px;line-height:1.4}
+.notebook-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.notebook-actions .btn{flex:1 1 auto;min-height:38px;padding:8px 10px;border-radius:9px;font-size:12px;line-height:1.3;font-weight:800;background:linear-gradient(135deg,#bd5870,#a33e58);white-space:normal}
+.notebook-actions .btn:hover{background:#92364f}
+.notebook-actions .notebook-details{padding:6px 2px;margin-left:auto;min-height:34px}
+.notebook-promo{grid-column:1/-1;border-top:1px solid #f0e0da;padding-top:12px;color:#78632d;font-size:13px;font-weight:800;line-height:1.45}
+@media(max-width:690px){
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product.notebook-showcase{grid-template-columns:1fr;padding:15px;gap:14px;border-radius:16px}
+.product .notebook-heading h3{font-size:21px}
+.notebook-photos{gap:8px}
+.notebook-photos button{aspect-ratio:1.14;border-radius:9px}
+.notebook-model{padding:11px 12px}
+.notebook-model h4{font-size:15px}
+.notebook-model-price{font-size:20px}
+.notebook-actions .btn{flex:1 1 112px;min-height:41px}
+.notebook-promo{font-size:12px;padding-top:10px}
+}
 </style>
 </head>
 <body>
@@ -349,10 +387,38 @@ function cardList(){
 }
 function categories(){return ['Todos',...new Set(cardList().map(c=>c.p.category))]}
 function renderFilters(){byId('filters').innerHTML=categories().map(c=>'<button class="chip '+(category===c?'active':'')+'" aria-pressed="'+(category===c)+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('')}
+
+function renderNotebookShowcase(cards){
+ if(!cards.length)return '';
+ const p=productBy('cadernos');
+ const photos=p.media.filter(m=>m.type==='image');
+ const groups=[
+   {title:'Brochurão',description:'96 folhas · escolha o tipo de folha',ids:['brochura-p','brochura-c']},
+   {title:'Caderno de desenho',description:'96 folhas lisas, sem pauta',ids:['desenho']},
+   {title:'Brochurinha ¼',description:'96 folhas pautadas',ids:['brochurinha']}
+ ];
+ const models=groups.map(g=>{
+   const choices=cards.filter(c=>g.ids.includes(c.v.id));if(!choices.length)return '';
+   const description=g.ids.length>1&&choices.length===1?(choices[0].v.id==='brochura-c'?'96 folhas de caligrafia':'96 folhas pautadas'):g.description;
+   const buttons=choices.map(c=>{
+     const label=c.v.id==='brochura-p'?'Adicionar pautado':c.v.id==='brochura-c'?'Adicionar caligrafia':'Adicionar ao pedido';
+     return '<button type="button" class="btn btn-primary" data-add-notebook="'+esc(c.v.id)+'" aria-label="Adicionar '+esc(c.v.name)+' ao pedido">'+label+'</button>';
+   }).join('');
+   const detailAttrs=' data-product="cadernos"'+(choices.length===1?' data-model="'+esc(choices[0].v.id)+'"':'');
+   return '<div class="notebook-model"><div class="notebook-model-header"><h4>'+esc(g.title)+'</h4><span class="notebook-model-price">'+money(choices[0].price)+'</span></div><p class="notebook-model-description">'+esc(description)+'</p><div class="notebook-actions">'+buttons+'<button type="button" class="notebook-details"'+detailAttrs+'>Detalhes</button></div></div>';
+ }).join('');
+ return '<article class="product notebook-showcase"><div class="notebook-heading"><h3>Cadernos personalizados</h3><p>Escolha o modelo. Personalização em qualquer tema inclusa.</p></div><div class="notebook-visual"><div class="notebook-photos">'+photos.map((m,i)=>'<figure><button type="button" data-product="cadernos" data-open-photo="'+i+'" aria-label="Ver '+esc(m.alt)+'"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt)+'"></button><figcaption>'+(i===0?'Capa personalizada':'Acabamento interno')+'</figcaption></figure>').join('')+'</div><p class="notebook-photo-note">Fotos de exemplo da personalização e do acabamento. O formato varia conforme o modelo escolhido.</p><button class="notebook-details" type="button" data-product="cadernos">Ver galeria e todos os detalhes</button></div><div class="notebook-models">'+models+'</div><div class="notebook-promo">♡ Na compra de 3 ou mais cadernos, ganhe 5% de desconto nos cadernos — combine os modelos como quiser.</div></article>';
+}
+function quickAddNotebook(id){
+ const p=productBy('cadernos'),v=variantBy(p,id);if(!v)return;
+ activeProduct=p;activeVariant=v;fixedModel=true;quantity=1;mediaIndex=0;addProduct();
+}
 function renderProducts(){
  const search=norm(byId('search').value.trim());
  const visible=cardList().filter(c=>(category==='Todos'||c.p.category===category)&&norm([c.title,c.description,c.p.name,c.p.category,...(c.v?[c.v.name,c.v.short||'']:c.p.variants.map(v=>v.name))].join(' ')).includes(search));
- byId('products').innerHTML=visible.length?visible.map(c=>{
+ const notebooks=visible.filter(c=>c.p.id==='cadernos');
+ const others=visible.filter(c=>c.p.id!=='cadernos');
+ byId('products').innerHTML=visible.length?renderNotebookShowcase(notebooks)+others.map(c=>{
   const {p,v,title,description,price,display,media}=c;
   const attrs=' data-product="'+esc(p.id)+'"'+(v?' data-model="'+esc(v.id)+'"':'');
   const photo=media.find(m=>m.type==='image')||media[0];
@@ -420,7 +486,8 @@ async function copyPix(el){const inside=el?.id==='copyPixOrder';await copyText(S
 async function copyPixValue(){const value=(selectedPixAmount()/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});await copyText(value,'pixSelectedAmount','Valor do Pix copiado!',true)}
 document.addEventListener('click',e=>{const el=e.target.closest('button,[data-zoom]');if(!el)return;const d=el.dataset;
 if(d.category){category=d.category;renderFilters();renderProducts()}
-else if(d.product)openProduct(d.product,d.model);
+else if(d.addNotebook)quickAddNotebook(d.addNotebook);
+else if(d.product){openProduct(d.product,d.model);if(d.openPhoto!==undefined){mediaIndex=Number(d.openPhoto);renderGallery();}}
 else if(d.close)closeDialog(d.close);
 else if(d.variant){activeVariant=variantBy(activeProduct,d.variant);renderVariant()}
 else if(d.mediaStep){mediaIndex=(mediaIndex+Number(d.mediaStep)+activeMedia().length)%activeMedia().length;renderGallery()}
