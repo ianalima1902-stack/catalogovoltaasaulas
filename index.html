@@ -206,18 +206,78 @@ body{background:linear-gradient(180deg,#fffaf7 0%,#fffdfb 42%,#fffaf7 100%)}
 .notebook-actions .btn{flex:1 1 112px;min-height:41px}
 .notebook-promo{font-size:12px;padding-top:10px}
 }
+
+/* VITRINE DE CAPAS — imagens originais da coleção, carregadas sob demanda */
+.cover-section{padding-top:8px;padding-bottom:44px;scroll-margin-top:12px}
+.cover-shell{border:1px solid #eddfd9;background:linear-gradient(150deg,#fff 50%,#fff8ef);border-radius:24px;padding:25px;box-shadow:0 6px 26px #79503a08}
+.cover-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.cover-header h2{font:400 36px/1.1 Playfair,Georgia,serif;margin:0;color:var(--ink);letter-spacing:-.025em}
+.cover-header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.cover-search{min-width:240px;max-width:350px}
+.cover-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.cover-controls .filters{margin:0}
+.cover-count{color:var(--muted);font-size:13px;margin:0}
+.cover-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cover-card{min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column}
+.cover-card-image{width:100%;padding:0;border:0;background:#f8eee9;display:block;aspect-ratio:3/2;overflow:hidden}
+.cover-card-image img{width:100%;height:100%;object-fit:contain;transition:transform .25s ease}
+.cover-card-image:hover img{transform:scale(1.035)}
+.cover-card-body{display:flex;flex-direction:column;align-items:stretch;padding:13px;gap:5px;flex:1}
+.cover-card-body h3{font-size:16px;line-height:1.3;color:var(--ink);margin:0;font-weight:800}
+.cover-card-body p{font-size:12px;color:var(--muted);margin:0 0 3px}
+.cover-card-body .btn{padding:8px 9px;min-height:39px;border-radius:10px;font-size:13px;margin-top:auto}
+.cover-more{display:flex;justify-content:center;margin-top:20px}
+.cover-more[hidden]{display:none}
+.cover-more .btn{min-width:180px}
+.cover-notebook-link{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px;border:1px solid #efced7;background:linear-gradient(120deg,#fff0f2,#fff7ec);border-radius:12px;margin-top:13px;color:var(--darkrose);font-size:13px;line-height:1.35;font-weight:800}
+.cover-notebook-link span{flex:1}
+.cover-notebook-link .btn{padding:8px 12px;width:auto;flex-shrink:0;font-size:12px;min-height:36px;border-radius:9px;margin:0}
+.cover-dialog{width:min(900px,calc(100% - 24px))}
+.cover-dialog-main{padding:20px}
+.cover-theme-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.cover-theme-top p{margin:0;color:var(--muted);font-size:13px;max-width:520px}
+.cover-theme-top .btn{min-height:36px;font-size:12px;padding:7px 12px}
+.cover-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cover-choice{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cover-choice img{aspect-ratio:3/2;object-fit:contain}
+.cover-choice-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cover-choice-body strong{font-size:14px;line-height:1.2}
+.cover-choice-body small{font-size:12px;color:var(--muted);line-height:1.35}
+.cover-choice-body .btn{margin-top:auto;min-height:38px;padding:8px 7px;border-radius:9px;font-size:13px}
+.cover-choice-body .cover-expand{min-height:33px}
+.cover-selected{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:11px 12px;border-radius:12px;background:#fae6eb;border:1px solid #edcdd5;margin:12px 0}
+.cover-selected strong{font-size:13px;color:var(--darkrose)}
+.cover-selected small{display:block;color:var(--muted);font-size:12px}
+.cover-selected .btn{font-size:12px;min-height:32px;padding:6px 11px}
+.cover-cart-label{display:block;color:var(--darkrose)!important;font-size:12px;font-weight:800;overflow-wrap:anywhere;margin-top:5px}
+.cover-form-hint{color:var(--muted);font-size:12px;margin:-2px 0 12px}
+.nav{gap:20px}
+@media(max-width:1000px){.cover-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:14px;font-size:13px}}
+@media(max-width:860px){.nav{display:none}}
+@media(max-width:690px){
+ .cover-section{padding-top:0;padding-bottom:27px}.cover-shell{padding:14px;border-radius:18px}
+ .cover-header{display:block;margin-bottom:12px}.cover-header h2{font-size:28px}.cover-header p{font-size:13px}
+ .cover-search{margin-top:12px;max-width:none;min-width:0}
+ .cover-controls{gap:8px;margin-bottom:12px}.cover-count{font-size:12px}
+ .cover-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover-card{border-radius:12px}
+ .cover-card-body{padding:9px}.cover-card-body h3{font-size:14px}.cover-card-body .btn{font-size:12px;min-height:40px;padding:7px 5px}
+ .cover-dialog-main{padding:12px}.cover-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cover-choice-body{padding:9px}.cover-choice-body .btn{font-size:12px;padding:7px 4px}
+ .cover-notebook-link{padding:10px;flex-wrap:wrap}.cover-notebook-link .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cover-card-image img{transition:none}}
 </style>
 </head>
 <body>
 <div class="topline">Feito sob encomenda · Enviamos para todo o Brasil</div>
 <header class="header"><div class="wrap header-inner">
   <a class="logo" href="#inicio" aria-label="Iana Michele Ateliê, início"><img src="assets/logo-iana-michele.webp" alt="Iana Michele Ateliê"></a>
-  <nav class="nav" aria-label="Menu principal"><a href="#produtos">Produtos</a><a href="#personalizacao">Personalização</a><a href="#informacoes">Pagamento e entrega</a></nav>
+  <nav class="nav" aria-label="Menu principal"><a href="#produtos">Produtos</a><a href="#capas">Vitrine de capas</a><a href="#personalizacao">Personalização</a><a href="#informacoes">Pagamento e entrega</a></nav>
   <div class="header-actions"><a class="btn btn-outline whatsapp-top" href="https://wa.me/5585992875129" target="_blank" rel="noopener">WhatsApp</a><button class="btn btn-primary" id="cartOpen" aria-label="Ver meu pedido"><span class="symbol" aria-hidden="true">♡</span> Meu pedido <span class="count" id="cartCount">0</span></button></div>
 </div></header>
 <main id="inicio">
 <section class="hero wrap"><div class="hero-inner">
-  <div><p class="eyebrow">Coleção volta às aulas</p><h1>Volta às aulas, <em>do seu jeitinho.</em></h1><p class="lede">Escolha o tema, personalize cada detalhe e monte seu kit escolar com carinho.</p><div class="hero-links"><a class="btn btn-primary" href="#produtos">Ver produtos <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#personalizacao">Como personalizar</a></div></div>
+  <div><p class="eyebrow">Coleção volta às aulas</p><h1>Volta às aulas, <em>do seu jeitinho.</em></h1><p class="lede">Escolha o tema, personalize cada detalhe e monte seu kit escolar com carinho.</p><div class="hero-links"><a class="btn btn-primary" href="#produtos">Ver produtos <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#capas">Escolher capa</a><a class="btn btn-outline" href="#personalizacao">Como personalizar</a></div></div>
   <div class="hero-images" aria-label="Exemplos de papelaria personalizada"><figure class="main-photo"><img src="assets/caderno-capa.webp" alt="Caderno personalizado com nome e ilustração"></figure><div class="small-photos"><figure><img src="assets/etiquetas-detalhe.webp" alt="Etiquetas escolares personalizadas"></figure><figure><img src="assets/kit-chaveiros.webp" alt="Chaveiros escolares personalizados"></figure></div></div>
 </div></section>
 <div class="wrap"><div class="perks">
@@ -229,6 +289,19 @@ body{background:linear-gradient(180deg,#fffaf7 0%,#fffdfb 42%,#fffaf7 100%)}
   <div class="section-title"><div><h2>Produtos da coleção</h2><p>Tema e nome inclusos em todos os produtos.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label></div>
   <div class="catalog-offers" aria-label="Ofertas da coleção"><div class="offer-item"><span class="offer-tag">5% OFF</span><span>Na compra de 3 ou mais cadernos</span></div><div class="offer-item"><span class="offer-tag">R$ 7,00 / un.</span><span>A partir de 2 tabuadas avulsas</span></div></div>
   <div class="filters" id="filters" aria-label="Categorias"></div><div class="products" id="products"></div>
+</section>
+
+
+<section class="wrap cover-section" id="capas" aria-labelledby="coverSectionTitle">
+ <div class="cover-shell">
+  <div class="cover-header">
+   <div><h2 id="coverSectionTitle">Vitrine de capas</h2><p>20 temas e 100 modelos de capas para os cadernos. Escolha a arte e depois o tipo de caderno.</p></div>
+   <label class="search cover-search"><span aria-hidden="true">⌕</span><input id="coverSearch" type="search" placeholder="Buscar tema ou personagem..." aria-label="Buscar tema ou personagem"></label>
+  </div>
+  <div class="cover-controls"><div class="filters" id="coverFilters" aria-label="Filtrar por coleção"></div><p id="coverCount" class="cover-count" role="status" aria-live="polite"></p></div>
+  <div class="cover-grid" id="coverGrid"></div>
+  <div class="cover-more" id="coverMoreWrap" hidden><button type="button" class="btn btn-outline" id="coverMore">Mostrar mais temas</button></div>
+ </div>
 </section>
 
 <section class="wrap mascot-feature" id="mascotinho" aria-labelledby="mascotTitle">
@@ -270,6 +343,7 @@ body{background:linear-gradient(180deg,#fffaf7 0%,#fffdfb 42%,#fffaf7 100%)}
 <footer class="footer"><div class="wrap footer-inner"><div class="footer-copy"><strong>Iana Michele Ateliê</strong><p>Obrigada por escolher um trabalho feito com cuidado e intenção. Se tiver dúvidas ou quiser montar seu kit, é só chamar no WhatsApp.</p><span>(85) 99287-5129</span></div><a class="btn btn-olive" href="https://wa.me/5585992875129" target="_blank" rel="noopener">Conversar pelo WhatsApp</a></div></footer>
 <div class="footer-bottom">Iana Michele Ateliê · Papelaria personalizada</div>
 <a class="whatsapp-float" href="https://wa.me/5585992875129" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><span aria-hidden="true">☎</span></a>
+<dialog id="coverDialog" class="cover-dialog" aria-labelledby="coverDialogTitle"><div class="dialog-head"><h2 id="coverDialogTitle">Escolha a capa</h2><button type="button" class="icon-btn" data-close="coverDialog" aria-label="Fechar capas">×</button></div><div id="coverDialogBody" class="cover-dialog-main"></div></dialog>
 <dialog id="productDialog" aria-labelledby="productTitle"><div class="dialog-head"><h2 id="productTitle"></h2><button type="button" class="icon-btn" data-close="productDialog" aria-label="Fechar detalhes">×</button></div><div class="product-detail" id="productDetail"></div></dialog>
 <dialog class="lightbox" id="zoomDialog" aria-label="Imagem ampliada"><button class="icon-btn close-zoom" data-close="zoomDialog" aria-label="Fechar imagem">×</button><img id="zoomImage" alt="Imagem ampliada do produto"></dialog>
 <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
@@ -280,7 +354,7 @@ body{background:linear-gradient(180deg,#fffaf7 0%,#fffdfb 42%,#fffaf7 100%)}
       <h3 id="personalizationHeading">Dados para personalização</h3>
       <form id="orderForm">
         <label class="field">Nome da criança (ou nomes)<input id="childName" name="childName" placeholder="Ex.: Maria Eloá" maxlength="150" autocomplete="off"></label>
-        <label class="field">Tema desejado<input id="theme" name="theme" placeholder="Ex.: floral, futebol, personagens..." maxlength="200"></label>
+        <label class="field">Tema desejado (se ainda não escolheu)<input id="theme" name="theme" placeholder="Ex.: floral, futebol, personagens..." maxlength="200"></label><p class="cover-form-hint" id="coverOrderHint" hidden>As capas escolhidas na vitrine já aparecem nos itens do seu pedido. Use este campo apenas para outros temas ou observações.</p>
         <section id="subjectPanel" class="subject-panel" hidden>
           <label class="subject-choice"><input type="checkbox" id="includeSubjects" name="includeSubjects" aria-controls="subjectDetails"><span>Quero o nome das matérias nas capas dos cadernos</span></label>
           <p>Ex.: Português, Matemática, Ciências, História e outras.</p>
@@ -347,11 +421,19 @@ const byId=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const productBy=id=>PRODUCTS.find(p=>p.id===id);
 const variantBy=(p,id)=>p?.variants.find(v=>v.id===id);
-const key=(id,v)=>id+':'+v;
-let cart={},mascot=0,category='Todos',activeProduct=null,activeVariant=null,fixedModel=false,mediaIndex=0,quantity=1,toastTimer;
-try{let saved=JSON.parse(localStorage.getItem('iana-catalogo-v1')||'{}');for(const [k,q] of Object.entries(saved.cart||{})){const [id,v]=k.split(':');if(variantBy(productBy(id),v)&&Number.isInteger(q)&&q>0)cart[k]=Math.min(q,99)}if(Number.isInteger(saved.mascot))mascot=Math.max(0,Math.min(saved.mascot,99))}catch{}
+// Para acrescentar novas coleções, adicione temas a COVER_THEMES, mantendo os IDs estáveis.
+const COVER_THEMES=[{"id":"cinnamoroll","name":"Cinnamoroll","category":"Meninas","covers":[{"id":"cinnamoroll-01","number":1,"title":"Cinnamoroll na confeitaria das nuvens","src":"assets/capas/cinnamoroll-01.webp"},{"id":"cinnamoroll-02","number":2,"title":"Piquenique de morango do Cinnamoroll","src":"assets/capas/cinnamoroll-02.webp"},{"id":"cinnamoroll-03","number":3,"title":"Cinnamoroll e o correio das estrelas","src":"assets/capas/cinnamoroll-03.webp"},{"id":"cinnamoroll-04","number":4,"title":"Cinnamoroll regando margaridas","src":"assets/capas/cinnamoroll-04.webp"},{"id":"cinnamoroll-05","number":5,"title":"Cinnamoroll na sorveteria à beira-mar","src":"assets/capas/cinnamoroll-05.webp"}]},{"id":"creeper","name":"Creeper","category":"Meninos","covers":[{"id":"creeper-01","number":1,"title":"Creeper no Vale das Cachoeiras","src":"assets/capas/creeper-01.webp"},{"id":"creeper-02","number":2,"title":"Creeper entre cerejeiras em flor","src":"assets/capas/creeper-02.webp"},{"id":"creeper-03","number":3,"title":"Creeper na gruta de ametistas","src":"assets/capas/creeper-03.webp"},{"id":"creeper-04","number":4,"title":"Creeper no deserto ao pôr do sol","src":"assets/capas/creeper-04.webp"},{"id":"creeper-05","number":5,"title":"Creeper na montanha nevada","src":"assets/capas/creeper-05.webp"}]},{"id":"kuromi","name":"Kuromi","category":"Meninas","covers":[{"id":"kuromi-01","number":1,"title":"Kuromi na confeitaria gótica lilás","src":"assets/capas/kuromi-01.webp"},{"id":"kuromi-02","number":2,"title":"Kuromi no estúdio de música","src":"assets/capas/kuromi-02.webp"},{"id":"kuromi-03","number":3,"title":"Kuromi entre rosas sob a lua","src":"assets/capas/kuromi-03.webp"},{"id":"kuromi-04","number":4,"title":"Kuromi na loja de magia","src":"assets/capas/kuromi-04.webp"},{"id":"kuromi-05","number":5,"title":"Kuromi em patins sob neon fúcsia","src":"assets/capas/kuromi-05.webp"}]},{"id":"sonic-e-tails","name":"Sonic e Tails","category":"Meninos","covers":[{"id":"sonic-e-tails-01","number":1,"title":"Sonic e Tails no parque arcade","src":"assets/capas/sonic-e-tails-01.webp"},{"id":"sonic-e-tails-02","number":2,"title":"Sonic e Tails no circuito neon","src":"assets/capas/sonic-e-tails-02.webp"},{"id":"sonic-e-tails-03","number":3,"title":"Sonic e Tails na oficina aérea","src":"assets/capas/sonic-e-tails-03.webp"},{"id":"sonic-e-tails-04","number":4,"title":"Aventura costeira de Sonic e Tails","src":"assets/capas/sonic-e-tails-04.webp"},{"id":"sonic-e-tails-05","number":5,"title":"Sonic e Tails nas dunas","src":"assets/capas/sonic-e-tails-05.webp"}]},{"id":"guerreiras-do-k-pop","name":"Guerreiras do K-Pop","category":"Meninas","covers":[{"id":"guerreiras-do-k-pop-01","number":1,"title":"Guerreiras do K-Pop no palco","src":"assets/capas/guerreiras-do-k-pop-01.webp"},{"id":"guerreiras-do-k-pop-02","number":2,"title":"Guerreiras do K-pop no estúdio","src":"assets/capas/guerreiras-do-k-pop-02.webp"},{"id":"guerreiras-do-k-pop-03","number":3,"title":"Trio K-Pop no Festival das Luas","src":"assets/capas/guerreiras-do-k-pop-03.webp"},{"id":"guerreiras-do-k-pop-04","number":4,"title":"Trio K-pop no skyline de Seul","src":"assets/capas/guerreiras-do-k-pop-04.webp"},{"id":"guerreiras-do-k-pop-05","number":5,"title":"Guerreiras do K-Pop no camarim holográfico","src":"assets/capas/guerreiras-do-k-pop-05.webp"}]},{"id":"pikachu","name":"Pikachu","category":"Meninos","covers":[{"id":"pikachu-01","number":1,"title":"Pikachu na estação entre girassóis","src":"assets/capas/pikachu-01.webp"},{"id":"pikachu-02","number":2,"title":"Pikachu na Ilha do Arco-íris","src":"assets/capas/pikachu-02.webp"},{"id":"pikachu-03","number":3,"title":"Pikachu sob as estrelas no acampamento","src":"assets/capas/pikachu-03.webp"},{"id":"pikachu-04","number":4,"title":"Pikachu na trilha das folhas douradas","src":"assets/capas/pikachu-04.webp"},{"id":"pikachu-05","number":5,"title":"Pikachu no jardim de vaga-lumes","src":"assets/capas/pikachu-05.webp"}]},{"id":"monica-e-magali","name":"Mônica e Magali","category":"Meninas","covers":[{"id":"monica-e-magali-01","number":1,"title":"Piquenique de melancias com Mônica e Magali","src":"assets/capas/monica-e-magali-01.webp"},{"id":"monica-e-magali-02","number":2,"title":"Mônica e Magali entre girassóis","src":"assets/capas/monica-e-magali-02.webp"},{"id":"monica-e-magali-03","number":3,"title":"Mônica e Magali na feira das frutas","src":"assets/capas/monica-e-magali-03.webp"},{"id":"monica-e-magali-04","number":4,"title":"Mônica e Magali na biblioteca encantada","src":"assets/capas/monica-e-magali-04.webp"},{"id":"monica-e-magali-05","number":5,"title":"Mônica e Magali pintam flores no parque","src":"assets/capas/monica-e-magali-05.webp"}]},{"id":"cebolinha-e-cascao","name":"Cebolinha e Cascão","category":"Meninos","covers":[{"id":"cebolinha-e-cascao-01","number":1,"title":"Corrida de rolimã com Cebolinha e Cascão","src":"assets/capas/cebolinha-e-cascao-01.webp"},{"id":"cebolinha-e-cascao-02","number":2,"title":"Cebolinha e Cascão no futebol de bairro","src":"assets/capas/cebolinha-e-cascao-02.webp"},{"id":"cebolinha-e-cascao-03","number":3,"title":"Acampamento no quintal com Cebolinha e Cascão","src":"assets/capas/cebolinha-e-cascao-03.webp"},{"id":"cebolinha-e-cascao-04","number":4,"title":"Oficina de invenções com Cebolinha e Cascão","src":"assets/capas/cebolinha-e-cascao-04.webp"},{"id":"cebolinha-e-cascao-05","number":5,"title":"Cebolinha e Cascão empinando pipas no parque","src":"assets/capas/cebolinha-e-cascao-05.webp"}]},{"id":"hello-kitty","name":"Hello Kitty","category":"Meninas","covers":[{"id":"hello-kitty-01","number":1,"title":"Hello Kitty no jardim de tulipas","src":"assets/capas/hello-kitty-01.webp"},{"id":"hello-kitty-02","number":2,"title":"Hello Kitty de bicicleta entre cerejeiras","src":"assets/capas/hello-kitty-02.webp"},{"id":"hello-kitty-03","number":3,"title":"Hello Kitty no ateliê de costura","src":"assets/capas/hello-kitty-03.webp"},{"id":"hello-kitty-04","number":4,"title":"Hello Kitty no parque dos balões","src":"assets/capas/hello-kitty-04.webp"},{"id":"hello-kitty-05","number":5,"title":"Hello Kitty no chá das camélias","src":"assets/capas/hello-kitty-05.webp"}]},{"id":"luffy-e-chopper","name":"Luffy e Chopper","category":"Meninos","covers":[{"id":"luffy-e-chopper-01","number":1,"title":"Luffy e Chopper no convés ao amanhecer","src":"assets/capas/luffy-e-chopper-01.webp"},{"id":"luffy-e-chopper-02","number":2,"title":"Luffy e Chopper na aventura tropical","src":"assets/capas/luffy-e-chopper-02.webp"},{"id":"luffy-e-chopper-03","number":3,"title":"Luffy e Chopper no mercado do porto","src":"assets/capas/luffy-e-chopper-03.webp"},{"id":"luffy-e-chopper-04","number":4,"title":"Aventura na caverna do tesouro","src":"assets/capas/luffy-e-chopper-04.webp"},{"id":"luffy-e-chopper-05","number":5,"title":"Luffy e Chopper navegando sob as estrelas","src":"assets/capas/luffy-e-chopper-05.webp"}]},{"id":"bluey-e-bingo","name":"Bluey e Bingo","category":"Meninas","covers":[{"id":"bluey-e-bingo-01","number":1,"title":"Caça às folhas com Bluey e Bingo","src":"assets/capas/bluey-e-bingo-01.webp"},{"id":"bluey-e-bingo-02","number":2,"title":"Bluey e Bingo no castelo de areia","src":"assets/capas/bluey-e-bingo-02.webp"},{"id":"bluey-e-bingo-03","number":3,"title":"Bluey e Bingo no jardim de bolhas","src":"assets/capas/bluey-e-bingo-03.webp"},{"id":"bluey-e-bingo-04","number":4,"title":"Bluey e Bingo na chuva de verão","src":"assets/capas/bluey-e-bingo-04.webp"},{"id":"bluey-e-bingo-05","number":5,"title":"Bluey e Bingo olhando as estrelas","src":"assets/capas/bluey-e-bingo-05.webp"}]},{"id":"chase-e-marshall","name":"Chase e Marshall","category":"Meninos","covers":[{"id":"chase-e-marshall-01","number":1,"title":"Chase e Marshall em corrida de obstáculos","src":"assets/capas/chase-e-marshall-01.webp"},{"id":"chase-e-marshall-02","number":2,"title":"Chase e Marshall no farol","src":"assets/capas/chase-e-marshall-02.webp"},{"id":"chase-e-marshall-03","number":3,"title":"Chase e Marshall na trilha montanhosa","src":"assets/capas/chase-e-marshall-03.webp"},{"id":"chase-e-marshall-04","number":4,"title":"Chase e Marshall no desfile da cidade","src":"assets/capas/chase-e-marshall-04.webp"},{"id":"chase-e-marshall-05","number":5,"title":"Chase e Marshall ao entardecer","src":"assets/capas/chase-e-marshall-05.webp"}]},{"id":"gabby-e-pandy-gato","name":"Gabby e Pandy Gato","category":"Meninas","covers":[{"id":"gabby-e-pandy-gato-01","number":1,"title":"Gabby e Pandy na oficina de arco-íris","src":"assets/capas/gabby-e-pandy-gato-01.webp"},{"id":"gabby-e-pandy-gato-02","number":2,"title":"Gabby e Pandy fazem cupcakes","src":"assets/capas/gabby-e-pandy-gato-02.webp"},{"id":"gabby-e-pandy-gato-03","number":3,"title":"Gabby e Pandy no Jardim de Borboletas","src":"assets/capas/gabby-e-pandy-gato-03.webp"},{"id":"gabby-e-pandy-gato-04","number":4,"title":"Festa do pijama com Gabby e Pandy","src":"assets/capas/gabby-e-pandy-gato-04.webp"},{"id":"gabby-e-pandy-gato-05","number":5,"title":"Gabby e Pandy na casa mágica","src":"assets/capas/gabby-e-pandy-gato-05.webp"}]},{"id":"bob-esponja-e-patrick","name":"Bob Esponja e Patrick","category":"Meninos","covers":[{"id":"bob-esponja-e-patrick-01","number":1,"title":"Bob Esponja e Patrick entre águas-vivas","src":"assets/capas/bob-esponja-e-patrick-01.webp"},{"id":"bob-esponja-e-patrick-02","number":2,"title":"Bob Esponja e Patrick no piquenique","src":"assets/capas/bob-esponja-e-patrick-02.webp"},{"id":"bob-esponja-e-patrick-03","number":3,"title":"Campeonato de castelos de areia","src":"assets/capas/bob-esponja-e-patrick-03.webp"},{"id":"bob-esponja-e-patrick-04","number":4,"title":"Festa subaquática com Bob Esponja e Patrick","src":"assets/capas/bob-esponja-e-patrick-04.webp"},{"id":"bob-esponja-e-patrick-05","number":5,"title":"Aventura no navio naufragado","src":"assets/capas/bob-esponja-e-patrick-05.webp"}]},{"id":"my-melody","name":"My Melody","category":"Meninas","covers":[{"id":"my-melody-01","number":1,"title":"My Melody na padaria de morangos","src":"assets/capas/my-melody-01.webp"},{"id":"my-melody-02","number":2,"title":"My Melody no jardim dos coelhinhos","src":"assets/capas/my-melody-02.webp"},{"id":"my-melody-03","number":3,"title":"My Melody no ateliê de flores prensadas","src":"assets/capas/my-melody-03.webp"},{"id":"my-melody-04","number":4,"title":"My Melody, balão e arco-íris","src":"assets/capas/my-melody-04.webp"},{"id":"my-melody-05","number":5,"title":"My Melody no cantinho de leitura","src":"assets/capas/my-melody-05.webp"}]},{"id":"senninha","name":"Senninha","category":"Meninos","covers":[{"id":"senninha-01","number":1,"title":"Senninha acelerando na curva ensolarada","src":"assets/capas/senninha-01.webp"},{"id":"senninha-02","number":2,"title":"Senninha na oficina dos campeões","src":"assets/capas/senninha-02.webp"},{"id":"senninha-03","number":3,"title":"Senninha acelera sob as luzes","src":"assets/capas/senninha-03.webp"},{"id":"senninha-04","number":4,"title":"Senninha em treino na serra","src":"assets/capas/senninha-04.webp"},{"id":"senninha-05","number":5,"title":"Volta da vitória de Senninha","src":"assets/capas/senninha-05.webp"}]},{"id":"ladybug-e-cat-noir","name":"Ladybug e Cat Noir","category":"Meninas","covers":[{"id":"ladybug-e-cat-noir-01","number":1,"title":"Ladybug e Cat Noir sobre Paris","src":"assets/capas/ladybug-e-cat-noir-01.webp"},{"id":"ladybug-e-cat-noir-02","number":2,"title":"Ladybug e Cat Noir no jardim parisiense","src":"assets/capas/ladybug-e-cat-noir-02.webp"},{"id":"ladybug-e-cat-noir-03","number":3,"title":"Noite das Lanternas no Rio","src":"assets/capas/ladybug-e-cat-noir-03.webp"},{"id":"ladybug-e-cat-noir-04","number":4,"title":"Ladybug e Cat Noir em Paris","src":"assets/capas/ladybug-e-cat-noir-04.webp"},{"id":"ladybug-e-cat-noir-05","number":5,"title":"Ladybug e Cat Noir sobre o Sena","src":"assets/capas/ladybug-e-cat-noir-05.webp"}]},{"id":"goku-e-vegeta","name":"Goku e Vegeta","category":"Meninos","covers":[{"id":"goku-e-vegeta-01","number":1,"title":"Goku e Vegeta treinando nas montanhas","src":"assets/capas/goku-e-vegeta-01.webp"},{"id":"goku-e-vegeta-02","number":2,"title":"Goku e Vegeta no templo nas nuvens","src":"assets/capas/goku-e-vegeta-02.webp"},{"id":"goku-e-vegeta-03","number":3,"title":"Goku e Vegeta na cidade futurista","src":"assets/capas/goku-e-vegeta-03.webp"},{"id":"goku-e-vegeta-04","number":4,"title":"Goku e Vegeta no Horizonte Dourado","src":"assets/capas/goku-e-vegeta-04.webp"},{"id":"goku-e-vegeta-05","number":5,"title":"Goku e Vegeta sob dois sóis","src":"assets/capas/goku-e-vegeta-05.webp"}]},{"id":"wandinha-e-maozinha","name":"Wandinha e Mãozinha","category":"Meninas","covers":[{"id":"wandinha-e-maozinha-01","number":1,"title":"Wandinha e Mãozinha na biblioteca","src":"assets/capas/wandinha-e-maozinha-01.webp"},{"id":"wandinha-e-maozinha-02","number":2,"title":"Wandinha e Mãozinha na estufa botânica","src":"assets/capas/wandinha-e-maozinha-02.webp"},{"id":"wandinha-e-maozinha-03","number":3,"title":"Concerto ao luar com Wandinha e Mãozinha","src":"assets/capas/wandinha-e-maozinha-03.webp"},{"id":"wandinha-e-maozinha-04","number":4,"title":"Café chuvoso com Wandinha e Mãozinha","src":"assets/capas/wandinha-e-maozinha-04.webp"},{"id":"wandinha-e-maozinha-05","number":5,"title":"Wandinha no pátio das corujas","src":"assets/capas/wandinha-e-maozinha-05.webp"}]},{"id":"roblox","name":"Roblox","category":"Meninos","covers":[{"id":"roblox-01","number":1,"title":"Salto do Noob entre plataformas coloridas","src":"assets/capas/roblox-01.webp"},{"id":"roblox-02","number":2,"title":"Noob astronauta na estação espacial","src":"assets/capas/roblox-02.webp"},{"id":"roblox-03","number":3,"title":"Noob Roblox na cidade de brinquedo","src":"assets/capas/roblox-03.webp"},{"id":"roblox-04","number":4,"title":"Avatar Roblox no túnel neon","src":"assets/capas/roblox-04.webp"},{"id":"roblox-05","number":5,"title":"Noob na Ilha Secreta","src":"assets/capas/roblox-05.webp"}]}];
+const coverThemeBy=id=>COVER_THEMES.find(t=>t.id===id);
+const COVERS=COVER_THEMES.flatMap(t=>t.covers.map(c=>({...c,themeId:t.id,theme:t.name})));
+const coverBy=id=>COVERS.find(c=>c.id===id);
+const coverCode=c=>c.id.toUpperCase();
+const coverLabel=c=>c.theme+' · Modelo '+String(c.number).padStart(2,'0');
+const key=(id,v,coverId)=>id+':'+v+(coverId?':'+coverId:'');
+let cart={},mascot=0,category='Todos',activeProduct=null,activeVariant=null,fixedModel=false,mediaIndex=0,quantity=1,toastTimer,activeCover=null,lastBrowse='produtos';
+let coverCategory='Todos',coverLimit=8;
+try{let saved=JSON.parse(localStorage.getItem('iana-catalogo-v1')||'{}');for(const [k,q] of Object.entries(saved.cart||{})){const [id,v,cid,...rest]=k.split(':');if(!rest.length&&variantBy(productBy(id),v)&&(!cid||id==='cadernos'&&coverBy(cid))&&Number.isInteger(q)&&q>0)cart[key(id,v,cid)]=Math.min(q,99)}if(Number.isInteger(saved.mascot))mascot=Math.max(0,Math.min(saved.mascot,99))}catch{}
 function persist(){try{localStorage.setItem('iana-catalogo-v1',JSON.stringify({cart,mascot}))}catch{}}
-function records(){return Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const [id,vid]=k.split(':');const p=productBy(id),v=variantBy(p,vid);return {k,q,p,v}}).filter(r=>r.p&&r.v)}
+function records(){return Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const [id,vid,cid]=k.split(':');const p=productBy(id),v=variantBy(p,vid),cover=id==='cadernos'&&cid?coverBy(cid):null;return {k,q,p,v,cover}}).filter(r=>r.p&&r.v)}
 function looseCount(){return records().reduce((n,r)=>n+(r.v.discountPrice?r.q:0),0)}
 const NOTEBOOK_OFFER={minimum:3,percent:5};
 function notebookCount(){return records().reduce((n,r)=>n+(r.p.id==='cadernos'?r.q:0),0)}
@@ -371,6 +453,39 @@ function total(){return records().reduce((n,r)=>n+unitPrice(r.v)*r.q,0)+mascot*S
 function cartCount(){return records().reduce((n,r)=>n+r.q,0)}
 function toast(msg){const t=byId('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function coverThemesFiltered(){
+ const query=norm(byId('coverSearch').value.trim());
+ return COVER_THEMES.filter(t=>(coverCategory==='Todos'||t.category===coverCategory)&&norm([t.name,t.id,...t.covers.map(c=>c.title+' '+c.id)].join(' ')).includes(query));
+}
+function renderVitrine(){
+ const themes=coverThemesFiltered(),shown=themes.slice(0,coverLimit);
+ byId('coverFilters').innerHTML=['Todos','Meninas','Meninos'].map(x=>'<button type="button" class="chip '+(coverCategory===x?'active':'')+'" aria-pressed="'+(coverCategory===x)+'" data-cover-filter="'+esc(x)+'">'+esc(x)+'</button>').join('');
+ byId('coverCount').textContent=themes.length?(shown.length===themes.length?themes.length+' temas · '+themes.reduce((n,t)=>n+t.covers.length,0)+' capas':'Exibindo '+shown.length+' de '+themes.length+' temas'):'Nenhum tema encontrado';
+ byId('coverGrid').innerHTML=shown.length?shown.map(t=>'<article class="cover-card"><button type="button" class="cover-card-image" data-cover-theme="'+esc(t.id)+'" aria-label="Ver capas de '+esc(t.name)+'"><img loading="lazy" decoding="async" src="'+esc(t.covers[0].src)+'" alt="Exemplo de capa: '+esc(t.name)+'"></button><div class="cover-card-body"><h3>'+esc(t.name)+'</h3><p>'+t.covers.length+' opções de capa</p><button type="button" class="btn btn-outline" data-cover-theme="'+esc(t.id)+'">Ver modelos</button></div></article>').join(''):'<div class="empty">Não encontrou o tema? Experimente outra busca ou escolha um caderno e informe o tema desejado no pedido.</div>';
+ byId('coverMoreWrap').hidden=themes.length<=coverLimit;
+ byId('coverMore').textContent='Mostrar mais temas ('+Math.max(0,themes.length-coverLimit)+')';
+}
+function openCoverTheme(id){
+ const t=coverThemeBy(id);if(!t)return;
+ closeDialog('productDialog');
+ byId('coverDialogTitle').textContent=t.name+' · '+t.covers.length+' capas';
+ byId('coverDialogBody').innerHTML='<div class="cover-theme-top"><p>Escolha a arte que mais gosta. As imagens são mockups de referência; o nome será personalizado e o formato se adapta ao caderno escolhido.</p><button type="button" class="btn btn-outline" data-share-theme="'+esc(t.id)+'">Copiar link do tema</button></div><div class="cover-choices">'+t.covers.map(c=>'<article class="cover-choice"><button type="button" class="cover-card-image" data-cover-zoom="'+esc(c.id)+'" aria-label="Ampliar modelo '+c.number+'"><img loading="lazy" decoding="async" src="'+esc(c.src)+'" alt="'+esc(c.title)+'"></button><div class="cover-choice-body"><strong>Modelo '+String(c.number).padStart(2,'0')+'</strong><small>'+esc(c.title)+'</small><button type="button" class="btn btn-outline cover-expand" data-cover-zoom="'+esc(c.id)+'">Ampliar</button><button type="button" class="btn btn-primary" data-pick-cover="'+esc(c.id)+'">Escolher esta capa</button></div></article>').join('')+'</div>';
+ showDialog('coverDialog');
+}
+function pickCover(id){
+ const c=coverBy(id);if(!c)return;closeDialog('coverDialog');openProduct('cadernos',null,c.id);
+}
+function zoomCover(id){const c=coverBy(id);if(!c)return;byId('zoomImage').src=c.src;byId('zoomImage').alt=c.title;showDialog('zoomDialog')}
+function scrollToCovers(){closeDialog('productDialog');closeDialog('cartDialog');byId('capas').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+async function shareCoverTheme(id,el){
+ if(!coverThemeBy(id))return;
+ const url='https://voltaasaulas.umconviteso.com.br/?tema='+encodeURIComponent(id)+'#capas';
+ try{await navigator.clipboard.writeText(url);const prev=el.textContent;el.textContent='Link copiado!';setTimeout(()=>el.textContent=prev,2000)}catch{window.prompt('Copie o link deste tema:',url)}
+}
+function initCoverVitrine(){
+ renderVitrine();
+ try{const id=new URLSearchParams(window.location.search).get('tema');if(id&&coverThemeBy(id)){byId('coverSearch').value=coverThemeBy(id).name;renderVitrine();openCoverTheme(id)}}catch{}
+}
 // O catálogo exibe os quatro cadernos individualmente, mas conserva as famílias de etiquetas e tabuadas.
 const NOTEBOOK_CARD_META={
  'brochura-p': {title:'Caderno Brochurão — Pautado',description:'96 folhas pautadas · Capa personalizada'},
@@ -407,11 +522,11 @@ function renderNotebookShowcase(cards){
    const detailAttrs=' data-product="cadernos"'+(choices.length===1?' data-model="'+esc(choices[0].v.id)+'"':'');
    return '<div class="notebook-model"><div class="notebook-model-header"><h4>'+esc(g.title)+'</h4><span class="notebook-model-price">'+money(choices[0].price)+'</span></div><p class="notebook-model-description">'+esc(description)+'</p><div class="notebook-actions">'+buttons+'<button type="button" class="notebook-details"'+detailAttrs+'>Detalhes</button></div></div>';
  }).join('');
- return '<article class="product notebook-showcase"><div class="notebook-heading"><h3>Cadernos personalizados</h3><p>Escolha o modelo. Personalização em qualquer tema inclusa.</p></div><div class="notebook-visual"><div class="notebook-photos">'+photos.map((m,i)=>'<figure><button type="button" data-product="cadernos" data-open-photo="'+i+'" aria-label="Ver '+esc(m.alt)+'"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt)+'"></button><figcaption>'+(i===0?'Capa personalizada':'Acabamento interno')+'</figcaption></figure>').join('')+'</div><p class="notebook-photo-note">Fotos de exemplo da personalização e do acabamento. O formato varia conforme o modelo escolhido.</p><button class="notebook-details" type="button" data-product="cadernos">Ver galeria e todos os detalhes</button></div><div class="notebook-models">'+models+'</div><div class="notebook-promo">♡ Na compra de 3 ou mais cadernos, ganhe 5% de desconto nos cadernos — combine os modelos como quiser.</div></article>';
+ return '<article class="product notebook-showcase"><div class="notebook-heading"><h3>Cadernos personalizados</h3><p>Escolha o modelo. Personalização em qualquer tema inclusa.</p></div><div class="notebook-visual"><div class="notebook-photos">'+photos.map((m,i)=>'<figure><button type="button" data-product="cadernos" data-open-photo="'+i+'" aria-label="Ver '+esc(m.alt)+'"><img loading="lazy" src="'+esc(m.src)+'" alt="'+esc(m.alt)+'"></button><figcaption>'+(i===0?'Capa personalizada':'Acabamento interno')+'</figcaption></figure>').join('')+'</div><p class="notebook-photo-note">Fotos de exemplo da personalização e do acabamento. O formato varia conforme o modelo escolhido.</p><button class="notebook-details" type="button" data-product="cadernos">Ver galeria e todos os detalhes</button><div class="cover-notebook-link"><span>Encontre sua capa favorita entre 100 modelos.</span><button type="button" class="btn btn-primary" data-browse-covers>Ver capas</button></div></div><div class="notebook-models">'+models+'</div><div class="notebook-promo">♡ Na compra de 3 ou mais cadernos, ganhe 5% de desconto nos cadernos — combine os modelos como quiser.</div></article>';
 }
 function quickAddNotebook(id){
  const p=productBy('cadernos'),v=variantBy(p,id);if(!v)return;
- activeProduct=p;activeVariant=v;fixedModel=true;quantity=1;mediaIndex=0;addProduct();
+ activeProduct=p;activeVariant=v;activeCover=null;fixedModel=true;quantity=1;mediaIndex=0;addProduct();
 }
 function renderProducts(){
  const search=norm(byId('search').value.trim());
@@ -450,29 +565,31 @@ function popCartCount(){
 function showDialog(id){const d=byId(id);if(!d.open)d.showModal()}
 function closeDialog(id){const d=byId(id);if(d.open)d.close()}
 function mediaHtml(m){return m.type==='video'?'<video controls playsinline preload="metadata" '+(m.poster?'poster="'+esc(m.poster)+'"':'')+' src="'+esc(m.src)+'" aria-label="'+esc(m.alt||'Vídeo do produto')+'"></video>':'<img src="'+esc(m.src)+'" alt="'+esc(m.alt||activeProduct.name)+'" data-zoom tabindex="0" role="button" aria-label="Ampliar foto">'}
-function activeMedia(){return mediaFor(activeProduct,fixedModel?activeVariant:null)}
+function activeMedia(){const media=mediaFor(activeProduct,fixedModel?activeVariant:null);return activeCover&&activeProduct.id==='cadernos'?[{type:'image',src:activeCover.src,alt:activeCover.title},...media]:media}
 function renderGallery(){const media=activeMedia();byId('galleryMain').innerHTML=mediaHtml(media[mediaIndex])+(media.length>1?'<button class="gallery-control prev" data-media-step="-1" aria-label="Foto anterior">‹</button><button class="gallery-control next" data-media-step="1" aria-label="Próxima foto">›</button>':'');byId('thumbs').innerHTML=media.length>1?media.map((m,i)=>'<button class="thumb '+(i===mediaIndex?'selected':'')+'" data-media-index="'+i+'" aria-label="'+(m.type==='video'?'Vídeo':'Foto')+' '+(i+1)+'" aria-pressed="'+(i===mediaIndex)+'">'+(m.type==='video'?(m.poster?'<img src="'+esc(m.poster)+'" alt="">':'▶'):'<img src="'+esc(m.src)+'" alt="">')+'</button>').join(''):''}
 function stepper(name,q,min=1){return '<div class="stepper"><button type="button" data-step="'+name+'" data-delta="-1" aria-label="Diminuir quantidade" '+(q<=min?'disabled':'')+'>−</button><output>'+q+'</output><button type="button" data-step="'+name+'" data-delta="1" aria-label="Aumentar quantidade" '+(q>=99?'disabled':'')+'>+</button></div>'}
-function openProduct(id,model){
+function openProduct(id,model,coverId){
  activeProduct=productBy(id);if(!activeProduct)return;
+ activeCover=id==='cadernos'&&coverId?coverBy(coverId)||null:null;
  const requested=model?variantBy(activeProduct,model):null;
  fixedModel=Boolean(requested);
  activeVariant=requested||activeProduct.variants[0];quantity=1;mediaIndex=0;
  byId('productTitle').textContent=fixedModel?(NOTEBOOK_CARD_META[activeVariant.id]?.title||activeVariant.name):activeProduct.name;
  const description=fixedModel?(NOTEBOOK_CARD_META[activeVariant.id]?.description||activeVariant.short||activeProduct.description):activeProduct.description;
- const photoNote=fixedModel&&!activeVariant.media?.length?'<p class="model-photo-note">Fotos ilustrativas de personalização e acabamento. Escolha o modelo descrito abaixo.</p>':'';
- byId('productDetail').innerHTML='<div><div class="gallery-main" id="galleryMain"></div><div class="thumbs" id="thumbs"></div>'+photoNote+'</div><div class="detail-copy"><p>'+esc(description)+'</p><div class="choice-title" id="choiceTitle"'+(fixedModel?' hidden':'')+'>Escolha a opção</div><div id="optionList" class="option-list"'+(fixedModel?' hidden':'')+'></div><div class="variant-info" id="variantInfo"></div><div class="qty-row"><strong>Quantidade</strong><div id="productQuantity"></div></div><div id="detailPrice" class="price"></div><button class="btn btn-primary" id="addProduct">Adicionar ao pedido</button><p style="font-size:12px;margin-top:9px">Personalização inclusa. Mascotinho opcional no pedido.</p></div>';
+ const photoNote=activeCover?'<p class="model-photo-note">Mockup de referência da capa escolhida. O nome será personalizado e a arte adaptada ao formato do caderno.</p>':fixedModel&&!activeVariant.media?.length?'<p class="model-photo-note">Fotos ilustrativas de personalização e acabamento. Escolha o modelo descrito abaixo.</p>':'';
+ const coverInfo=id==='cadernos'?(activeCover?'<div class="cover-selected"><div><strong>♡ '+esc(coverLabel(activeCover))+'</strong><small>'+esc(activeCover.title)+'</small></div><button type="button" class="btn btn-outline" data-cover-theme="'+esc(activeCover.themeId)+'">Trocar capa</button></div>':'<div class="cover-selected"><div><strong>Quer escolher uma capa pronta?</strong><small>Explore os 100 modelos ou informe outro tema no pedido.</small></div><button type="button" class="btn btn-outline" data-browse-covers>Ver capas</button></div>'):'';
+ byId('productDetail').innerHTML='<div><div class="gallery-main" id="galleryMain"></div><div class="thumbs" id="thumbs"></div>'+photoNote+'</div><div class="detail-copy"><p>'+esc(description)+'</p>'+coverInfo+'<div class="choice-title" id="choiceTitle"'+(fixedModel?' hidden':'')+'>Escolha a opção</div><div id="optionList" class="option-list"'+(fixedModel?' hidden':'')+'></div><div class="variant-info" id="variantInfo"></div><div class="qty-row"><strong>Quantidade</strong><div id="productQuantity"></div></div><div id="detailPrice" class="price"></div><button class="btn btn-primary" id="addProduct">Adicionar ao pedido</button><p style="font-size:12px;margin-top:9px">Personalização inclusa. Mascotinho opcional no pedido.</p></div>';
  renderGallery();renderVariant();showDialog('productDialog')
 }
 function renderVariant(){const p=activeProduct,v=activeVariant;byId('optionList').innerHTML=(fixedModel?[v]:p.variants).map(o=>'<button type="button" class="opt '+(o===v?'selected':'')+'" data-variant="'+o.id+'" aria-pressed="'+(o===v)+'"><span><strong>'+esc(o.name)+'</strong><small>'+esc(o.short||'')+'</small></span><span class="o-price">'+money(o.price)+'</span></button>').join('');byId('variantInfo').innerHTML='<ul>'+v.details.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(p.extra?'<p>'+esc(p.extra)+'</p>':'');byId('productQuantity').innerHTML=stepper('product',quantity);const proposed=looseCount()+(v.discountPrice?quantity:0);const proposedNotebooks=notebookCount()+(p.id==='cadernos'?quantity:0);const price=unitPrice(v,proposed,proposedNotebooks);byId('detailPrice').innerHTML=(price<v.price?'<small>'+(p.id==='cadernos'?'5% de desconto aplicado':'Desconto aplicado')+' · '+money(price)+' por unidade</small>':'')+money(price*quantity)}
-function addProduct(){const k=key(activeProduct.id,activeVariant.id);cart[k]=Math.min(99,(cart[k]||0)+quantity);persist();renderCart();popCartCount();closeDialog('productDialog');toast('Produto adicionado ao pedido!');showDialog('cartDialog')}
+function addProduct(){const k=key(activeProduct.id,activeVariant.id,activeCover?.id);lastBrowse=activeCover?'capas':'produtos';cart[k]=Math.min(99,(cart[k]||0)+quantity);persist();renderCart();popCartCount();closeDialog('productDialog');toast('Produto adicionado ao pedido!');showDialog('cartDialog')}
 function addMascot(){if(!mascot)mascot=1;persist();renderCart();popCartCount();showDialog('cartDialog')}
-function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v})=>'<div class="cart-line"><img src="'+esc(mediaFor(p,v).find(m=>m.type==='image')?.src||mediaFor(p,v)[0]?.poster||'')+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;const messages=discountMessages();byId('discountInfo').hidden=!messages.length;byId('discountInfo').textContent=messages.join('\n');byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n;renderPix();renderSubjects()}
+function renderCart(){const rec=records(),n=cartCount(),loose=looseCount();byId('cartCount').textContent=n+mascot;byId('addMascot').textContent=mascot?'♡ Mascotinho selecionado — ver pedido':'♡ Quero meu mascotinho';byId('cartList').innerHTML=n?rec.map(({k,q,p,v,cover})=>'<div class="cart-line"><img src="'+esc(cover?.src||mediaFor(p,v).find(m=>m.type==='image')?.src||mediaFor(p,v)[0]?.poster||'')+'" alt=""><div><strong>'+esc(p.name)+'</strong><small>'+esc(v.name)+' · '+money(unitPrice(v))+' / un.</small>'+(cover?'<span class="cover-cart-label">'+esc(coverLabel(cover))+' · '+esc(coverCode(cover))+'</span>':'')+stepper(k,q)+'</div><div><div class="line-price">'+money(unitPrice(v)*q)+'</div><button type="button" class="remove" data-remove="'+k+'">Remover</button></div></div>').join(''):'<div class="empty-cart"><div style="font-size:38px">♡</div><strong>'+(mascot?'Mascotinho selecionado!':'Seu pedido está vazio')+'</strong><p>'+(mascot?'Escolha pelo menos um produto para personalizar com seu mascotinho.':'Escolha os produtos que deseja personalizar.')+'</p><button class="btn btn-primary" id="continueProducts">Continuar escolhendo</button></div>';byId('orderFields').hidden=!n&&!mascot;byId('personalizationHeading').hidden=!n;byId('orderForm').hidden=!n;byId('coverOrderHint').hidden=!rec.some(r=>r.cover);const messages=discountMessages();byId('discountInfo').hidden=!messages.length;byId('discountInfo').textContent=messages.join('\n');byId('mascotControls').innerHTML=stepper('mascot',mascot,0);byId('cartTotal').textContent=money(total());byId('deposit').textContent=money(Math.round(total()/2));byId('checkout').disabled=!n;byId('continueShopping').hidden=!n;renderPix();renderSubjects()}
 function renderSubjects(){const show=notebookCount()>0;byId('subjectPanel').hidden=!show;byId('subjectDetails').hidden=!(show&&byId('includeSubjects').checked)}
 function pixIsTotal(){return byId('pixFullRadio').checked===true}
 function selectedPixAmount(){return pixIsTotal()?total():Math.round(total()/2)}
 function renderPix(){const show=cartCount()>0&&byId('payment').value==='Pix';byId('pixPayment').hidden=!show;byId('pixReceiptHint').hidden=!show;byId('checkout').textContent=show?'Enviar pedido e comprovante pelo WhatsApp':'Enviar pedido pelo WhatsApp';byId('pixDepositAmount').textContent=money(Math.round(total()/2));byId('pixFullAmount').textContent=money(total());byId('pixSelectedAmount').textContent=money(selectedPixAmount());byId('pixOrderKey').textContent=STORE.pix;byId('pixCopyStatus').textContent=''}
-function buildMessage(){const rec=records(),lines=rec.map(({q,p,v})=>'• '+q+'× '+p.name+' — '+v.name+' | '+money(unitPrice(v)*q));if(mascot)lines.push('• '+mascot+'× Mascotinho personalizado | '+money(mascot*STORE.mascotPrice));const discounts=discountMessages();let s='Olá, Iana Michele Ateliê! 🌸\nGostaria de fazer um pedido pelo catálogo.\n\n'+lines.join('\n')+(discounts.length?'\n\nDescontos já incluídos nos valores acima:\n'+discounts.join('\n'):'')+'\n\nSubtotal: '+money(total())+'\nSinal de 50% (sem frete): '+money(Math.round(total()/2));const fields=[['Nome(s)',byId('childName').value],['Tema',byId('theme').value],['Informações',byId('notes').value],['Pagamento',byId('payment').value],['Entrega',byId('delivery').value]];s+='\n\n'+fields.filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n');if(notebookCount()>0){const wants=byId('includeSubjects').checked;const subjects=(byId('notebookSubjects').value||'').trim();s+='\n\nIdentificação das matérias nas capas dos cadernos: '+(wants?'Sim':'Não solicitada');if(wants)s+='\nMatérias: '+(subjects||'A definir pelo WhatsApp')}if(byId('payment').value==='Pix'){s+='\n\nModalidade Pix: '+(pixIsTotal()?'Pagamento integral':'Sinal de 50%')+'\nValor selecionado (sem frete): '+money(selectedPixAmount())+'\nComprovante: vou anexar nesta conversa após realizar o Pix.'}return s+'\n\nPor favor, confirme a disponibilidade, o prazo e o valor final com frete, se necessário. Obrigada!'}
+function buildMessage(){const rec=records(),lines=rec.map(({q,p,v,cover})=>'• '+q+'× '+p.name+' — '+v.name+' | '+money(unitPrice(v)*q)+(cover?'\n  Capa: '+coverLabel(cover)+' — '+cover.title+' ['+coverCode(cover)+']':''));if(mascot)lines.push('• '+mascot+'× Mascotinho personalizado | '+money(mascot*STORE.mascotPrice));const discounts=discountMessages();let s='Olá, Iana Michele Ateliê! 🌸\nGostaria de fazer um pedido pelo catálogo.\n\n'+lines.join('\n')+(discounts.length?'\n\nDescontos já incluídos nos valores acima:\n'+discounts.join('\n'):'')+'\n\nSubtotal: '+money(total())+'\nSinal de 50% (sem frete): '+money(Math.round(total()/2));const fields=[['Nome(s)',byId('childName').value],['Tema',byId('theme').value],['Informações',byId('notes').value],['Pagamento',byId('payment').value],['Entrega',byId('delivery').value]];s+='\n\n'+fields.filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n');if(notebookCount()>0){const wants=byId('includeSubjects').checked;const subjects=(byId('notebookSubjects').value||'').trim();s+='\n\nIdentificação das matérias nas capas dos cadernos: '+(wants?'Sim':'Não solicitada');if(wants)s+='\nMatérias: '+(subjects||'A definir pelo WhatsApp')}if(byId('payment').value==='Pix'){s+='\n\nModalidade Pix: '+(pixIsTotal()?'Pagamento integral':'Sinal de 50%')+'\nValor selecionado (sem frete): '+money(selectedPixAmount())+'\nComprovante: vou anexar nesta conversa após realizar o Pix.'}return s+'\n\nPor favor, confirme a disponibilidade, o prazo e o valor final com frete, se necessário. Obrigada!'}
 function checkout(){if(!cartCount())return;window.open('https://wa.me/'+STORE.whatsapp+'?text='+encodeURIComponent(buildMessage()),'_blank','noopener,noreferrer')}
 async function copyText(value,sourceId,success,insideOrder){
   let copied=false;
@@ -485,7 +602,14 @@ async function copyText(value,sourceId,success,insideOrder){
 async function copyPix(el){const inside=el?.id==='copyPixOrder';await copyText(STORE.pix,inside?'pixOrderKey':'pixDisplay','Chave Pix copiada!',inside)}
 async function copyPixValue(){const value=(selectedPixAmount()/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});await copyText(value,'pixSelectedAmount','Valor do Pix copiado!',true)}
 document.addEventListener('click',e=>{const el=e.target.closest('button,[data-zoom]');if(!el)return;const d=el.dataset;
-if(d.category){category=d.category;renderFilters();renderProducts()}
+if(d.coverFilter){coverCategory=d.coverFilter;coverLimit=8;renderVitrine()}
+else if(d.coverZoom)zoomCover(d.coverZoom);
+else if(d.pickCover)pickCover(d.pickCover);
+else if(d.coverTheme)openCoverTheme(d.coverTheme);
+else if(d.shareTheme)shareCoverTheme(d.shareTheme,el);
+else if(d.browseCovers!==undefined)scrollToCovers();
+else if(el.id==='coverMore'){coverLimit+=8;renderVitrine()}
+else if(d.category){category=d.category;renderFilters();renderProducts()}
 else if(d.addNotebook)quickAddNotebook(d.addNotebook);
 else if(d.product){openProduct(d.product,d.model);if(d.openPhoto!==undefined){mediaIndex=Number(d.openPhoto);renderGallery();}}
 else if(d.close)closeDialog(d.close);
@@ -499,19 +623,20 @@ else if(d.copyPix!==undefined)copyPix(el);
 else if(el.id==='copyPixValue')copyPixValue();
 else if(el.id==='addProduct')addProduct();
 else if(el.id==='addMascot')addMascot();
-else if(el.id==='continueProducts'||el.id==='continueShopping'){closeDialog('cartDialog');byId('produtos').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+else if(el.id==='continueProducts'||el.id==='continueShopping'){closeDialog('cartDialog');byId(lastBrowse).scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 else if(el.id==='cartOpen'){renderCart();showDialog('cartDialog')}
 else if(el.id==='checkout')checkout();
 });
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
 byId('search').addEventListener('input',renderProducts);
+byId('coverSearch').addEventListener('input',()=>{coverLimit=8;renderVitrine()});
 byId('payment').addEventListener('change',renderPix);
 byId('includeSubjects').addEventListener('change',renderSubjects);
 byId('pixDepositRadio').addEventListener('change',renderPix);
 byId('pixFullRadio').addEventListener('change',renderPix);
 byId('orderForm').addEventListener('submit',e=>{e.preventDefault();checkout()});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
-renderFilters();renderProducts();renderCart();
+renderFilters();renderProducts();renderCart();initCoverVitrine();
 </script>
 </body><!-- Fontes incorporadas/distribuídas sob SIL Open Font License.
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
